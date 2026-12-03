@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>امتحان الكلمات | Sakina Studio</title>
+<meta name="description" content="امتحان تفاعلي للمفردات: كلمات، تعريفات، مرادفات ومضادات. من Sakina Studio">
+<meta name="theme-color" content="#0b1730">
+<style>
+:root{--bg:#0b1730;--bg2:#101f3f;--card:#14264b;--line:#243a68;--gold:#d9b45a;--gold2:#f2d98a;--txt:#f4f1e8;--mut:#9fb0d0;--ok:#2fbf84;--bad:#e5586b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#1b3166 0,transparent 60%),var(--bg);color:var(--txt);min-height:100vh;line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:6px 0 14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px}
+.brand svg{width:34px;height:34px}
+.brand small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.pill{border:1px solid var(--line);color:var(--gold2);padding:4px 12px;border-radius:99px;font-size:13px}
+.hero{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:22px;padding:26px 22px;margin-top:6px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 4l7 19 19 7-19 7-7 19-7-19-19-7 19-7z' fill='none' stroke='%23d9b45a' stroke-width='2'/%3E%3C/svg%3E")}
+.hero>*{position:relative}
+h1{margin:0 0 6px;font-size:28px;line-height:1.3}
+h1 span{color:var(--gold)}
+.sub{color:var(--mut);margin:0 0 18px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.stat{background:#0d1c3b;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:13px;color:var(--mut)}
+.stat b{color:var(--gold2);font-size:16px}
+h2{font-size:15px;color:var(--gold);margin:22px 0 10px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+.mode{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:start;transition:.15s}
+.mode:hover,.mode:focus-visible{border-color:var(--gold);transform:translateY(-2px);outline:none}
+.mode b{display:block;font-size:15px}
+.mode span{font-size:12.5px;color:var(--mut)}
+.mode.big{grid-column:1/-1;background:linear-gradient(135deg,#caa24a,#f2d98a);color:#1a1405;border:0}
+.mode.big span{color:#4a3a10}
+.mode.big b{font-size:18px}
+.qwrap{display:none}
+.bar{height:8px;background:#0d1c3b;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;margin:10px 2px}
+.meta b{color:var(--gold2)}
+.q{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:22px;padding:22px 18px;margin-top:6px}
+.tag{display:inline-block;font-size:12px;color:var(--gold2);border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin-bottom:10px}
+.ask{font-size:14px;color:var(--mut);margin:0 0 6px}
+.prompt{font-size:26px;font-weight:700;margin:0 0 16px;line-height:1.45;word-break:break-word}
+.prompt.en{direction:ltr;text-align:left}
+.prompt.def{font-size:19px;font-weight:600}
+.opts{display:grid;gap:10px}
+.opt{background:#0d1c3b;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-size:17px;text-align:start;transition:.12s}
+.opt.en{direction:ltr;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt:disabled{cursor:default}
+.opt.ok{background:rgba(47,191,132,.16);border-color:var(--ok)}
+.opt.bad{background:rgba(229,88,107,.16);border-color:var(--bad)}
+.inp{width:100%;background:#0d1c3b;border:1.5px solid var(--line);border-radius:14px;padding:14px;font-size:19px;color:var(--txt);font-family:inherit;outline:none}
+.inp:focus{border-color:var(--gold)}
+.inp.en{direction:ltr;text-align:left}
+.inp.ok{border-color:var(--ok);background:rgba(47,191,132,.12)}
+.inp.bad{border-color:var(--bad);background:rgba(229,88,107,.12)}
+.go{margin-top:12px;width:100%;background:var(--gold);color:#1a1405;border:0;border-radius:14px;padding:13px;font-size:17px;font-weight:700}
+.go:disabled{opacity:.5}
+.fb{display:none;margin-top:14px;padding:12px 14px;border-radius:14px;font-size:15px}
+.fb.ok{display:block;background:rgba(47,191,132,.14);border:1px solid var(--ok)}
+.fb.bad{display:block;background:rgba(229,88,107,.14);border:1px solid var(--bad)}
+.fb .ans{direction:ltr;unicode-bidi:isolate;font-weight:700;color:var(--gold2)}
+.fb .note{color:var(--mut);font-size:13.5px;margin-top:4px}
+.nav{display:flex;gap:10px;margin-top:12px}
+.nav button{flex:1}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--mut)}
+.ghost:hover{border-color:var(--gold);color:var(--txt)}
+.res{display:none;text-align:center}
+.score{font-size:64px;font-weight:800;color:var(--gold2);line-height:1.1;margin:8px 0}
+.msg{font-size:18px;margin-bottom:16px}
+.mist{text-align:start;margin-top:16px}
+.mi{background:#0d1c3b;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14.5px}
+.mi .e{direction:ltr;unicode-bidi:isolate;color:var(--gold2);font-weight:700}
+.foot{text-align:center;color:var(--mut);font-size:12.5px;margin-top:30px}
+.foot b{color:var(--gold)}
+@media(max-width:420px){h1{font-size:23px}.prompt{font-size:22px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <div class="brand">
+   <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#14264b" stroke="#d9b45a"/><path d="M20 6l4.5 11.5L36 20l-11.5 2.5L20 34l-4.5-11.5L4 20l11.5-2.5z" fill="none" stroke="#d9b45a" stroke-width="1.6"/></svg>
+   <div>Sakina Studio<small>سكينة ستوديو</small></div>
+  </div>
+  <div class="pill" id="pillTxt">امتحان المفردات</div>
+ </div>
+
+ <section id="home">
+  <div class="hero">
+   <h1>امتحان <span>المفردات</span> الشامل</h1>
+   <p class="sub">كلمات، تعريفات، مرادفات ومضادات. اختار أو اكتب، ومعاك نتيجة فورية بعد كل سؤال.</p>
+   <div class="stats">
+    <div class="stat"><b id="nWords">28</b> كلمة</div>
+    <div class="stat"><b id="nQ">0</b> سؤال</div>
+    <div class="stat">بدون إنترنت تقيل</div>
+   </div>
+  </div>
+  <h2>ابدأ</h2>
+  <div class="grid">
+   <button class="mode big" data-m="full"><b>الامتحان الكامل</b><span>كل كلمة وتعريف ومرادف ومضاد، بترتيب عشوائي</span></button>
+   <button class="mode" data-m="quick"><b>امتحان سريع</b><span>25 سؤال متنوع عشوائي</span></button>
+   <button class="mode" data-m="mix"><b>مراجعة مختلطة</b><span>15 سؤال اختيار وكتابة</span></button>
+  </div>
+  <h2>حسب النوع</h2>
+  <div class="grid">
+   <button class="mode" data-m="ar2en"><b>عربي ← إنجليزي (اختيار)</b><span>شوف العربي واختار الإنجليزي</span></button>
+   <button class="mode" data-m="en2ar"><b>إنجليزي ← عربي (اختيار)</b><span>شوف الإنجليزي واختار العربي</span></button>
+   <button class="mode" data-m="type_en"><b>اكتب بالإنجليزي</b><span>شوف العربي واكتب الكلمة</span></button>
+   <button class="mode" data-m="type_ar"><b>اكتب بالعربي</b><span>شوف الإنجليزي واكتب المعنى</span></button>
+   <button class="mode" data-m="def"><b>التعريفات</b><span>اختيار وكتابة</span></button>
+   <button class="mode" data-m="syn"><b>المرادفات</b><span>اختيار وكتابة</span></button>
+   <button class="mode" data-m="ant"><b>المضادات</b><span>اختيار وكتابة</span></button>
+   <button class="mode" id="retryBtn" style="display:none" data-m="retry"><b>أخطائي</b><span>أعد الأسئلة اللي غلطت فيها</span></button>
+  </div>
+ </section>
+
+ <section class="qwrap" id="quiz">
+  <div class="bar"><i id="bar"></i></div>
+  <div class="meta"><span>سؤال <b id="qi">1</b> من <b id="qt">0</b></span><span>النتيجة <b id="sc">0</b></span></div>
+  <div class="q">
+   <span class="tag" id="tag"></span>
+   <p class="ask" id="ask"></p>
+   <p class="prompt" id="prompt"></p>
+   <div id="area"></div>
+   <div class="fb" id="fb"></div>
+   <div class="nav">
+    <button class="ghost" id="quit">خروج</button>
+    <button class="go" id="next" style="margin-top:0;display:none">التالي</button>
+   </div>
+  </div>
+ </section>
+
+ <section class="res" id="result">
+  <div class="hero">
+   <div class="msg" id="rmsg"></div>
+   <div class="score" id="rscore"></div>
+   <div class="sub" id="rpct"></div>
+   <div class="nav"><button class="go" id="again" style="margin-top:0">امتحان جديد</button><button class="ghost" id="retry2">أعد أخطائي</button></div>
+   <div class="nav"><button class="ghost" id="share">انسخ رابط الامتحان لزمايلك</button></div>
+  </div>
+  <div class="mist" id="mist"></div>
+ </section>
+
+ <div class="foot">صُنع بواسطة <b>Sakina Studio</b> · سكينة ستوديو</div>
+</div>
+
+<script>
+"use strict";
+/* ===== data (from the book) ===== */
+var W=[
+{en:"app",lb:"app = application (n)",ar:"تطبيق",ak:["تطبيق"],ev:["app","application"],key:1},
+{en:"concentration",lb:"concentration (n)",ar:"تركيز",ak:["تركيز"],ev:["concentration"],key:1},
+{en:"notification",lb:"notification (n)",ar:"إشعار - تنبيه",ak:["اشعار","تنبيه"],ev:["notification"],key:1},
+{en:"scroll",lb:"scroll(ed) (v)",ar:"يمرر المحتوى",ak:["يمرر المحتوي","يمرر"],ev:["scroll","scrolled"],key:1},
+{en:"attention",lb:"attention (n)",ar:"انتباه",ak:["انتباه"],ev:["attention"]},
+{en:"autoplay",lb:"autoplay (n)",ar:"تشغيل تلقائي",ak:["تشغيل تلقائي","تشغيل اوتوماتيك"],ev:["autoplay","auto play","auto-play"]},
+{en:"average",lb:"average (adj)",ar:"متوسط",ak:["متوسط"],ev:["average"]},
+{en:"behavior",lb:"behavior (n)",ar:"سلوك",ak:["سلوك"],ev:["behavior","behaviour"]},
+{en:"brain",lb:"brain (n)",ar:"مخ",ak:["مخ","عقل"],ev:["brain"]},
+{en:"collect",lb:"collect(ed) (v)",ar:"يجمع",ak:["يجمع"],ev:["collect","collected"]},
+{en:"connected",lb:"connected (adj)",ar:"متصل",ak:["متصل","مرتبط"],ev:["connected"]},
+{en:"convincingly",lb:"convincingly (adv)",ar:"بشكل مقنع",ak:["بشكل مقنع","باقناع"],ev:["convincingly"]},
+{en:"creative",lb:"creative (adj)",ar:"مبدع",ak:["مبدع","مبتكر"],ev:["creative"]},
+{en:"designer",lb:"designer (n)",ar:"مصمم",ak:["مصمم"],ev:["designer"]},
+{en:"digital habit",lb:"digital habit (n)",ar:"عادة رقمية",ak:["عاده رقميه"],ev:["digital habit","digital habits"]},
+{en:"feature",lb:"feature (n)",ar:"ميزة - سمة",ak:["ميزه","سمه"],ev:["feature"]},
+{en:"ignore",lb:"ignore(d) (v)",ar:"يتجاهل",ak:["يتجاهل","تجاهل"],ev:["ignore","ignored"]},
+{en:"infinite",lb:"infinite (adj)",ar:"لا نهائي",ak:["لا نهايي","لانهايي","لا نهايه له","لا نهايه","لانهايه"],ev:["infinite"]},
+{en:"interest",lb:"interest (n)",ar:"اهتمام",ak:["اهتمام"],ev:["interest"]},
+{en:"memorable",lb:"memorable (adj)",ar:"لا يمكن نسيانه",ak:["لا يمكن نسيانه","لا ينسي","لا يُنسى","لا ينسى","غير قابل للنسيان"],ev:["memorable"]},
+{en:"mental energy",lb:"mental energy (n)",ar:"طاقة ذهنية",ak:["طاقه ذهنيه"],ev:["mental energy"]},
+{en:"minors",lb:"minors (n)",ar:"الأشخاص القُصّر (الذين لم يبلغوا السن القانونية بعد)",short:"الأشخاص القُصّر",ak:["القصر","الاشخاص القصر","قصر","اشخاص قصر"],ev:["minors","minor"]},
+{en:"nearby",lb:"nearby (adv)",ar:"بالقرب",ak:["بالقرب","قريب"],ev:["nearby"]},
+{en:"professional",lb:"professional (n)",ar:"محترف",ak:["محترف"],ev:["professional"]},
+{en:"profit",lb:"profit(ted) (v)",ar:"يربح",ak:["يربح","ربح"],ev:["profit","profited"]},
+{en:"react",lb:"react(ed) (v)",ar:"يتفاعل",ak:["يتفاعل","تفاعل"],ev:["react","reacted"]},
+{en:"receive",lb:"receive(d) (v)",ar:"يستقبل",ak:["يستقبل","يتلقي","استقبل"],ev:["receive","received"]},
+{en:"reward",lb:"reward (n)",ar:"مكافأة",ak:["مكافاه","مكافاة"],ev:["reward"]}
+];
+var DEF=[
+{w:"app",d:"a software program designed to perform a specific function on a smartphone or computer",k:"software program"},
+{w:"concentration",d:"the ability to focus mentally on a special task",k:"focus mentally"},
+{w:"notification",d:"a message or alert sent to your device to inform you of something",k:"message or alert"},
+{w:"scroll",d:"to move through digital content on a screen, typically by moving up or down",k:"moving up or down"}
+];
+var SYN=[
+{w:"app",s:["application","software program"]},
+{w:"concentration",s:["focus","attention"]},
+{w:"notification",s:["alert","message"]},
+{w:"scroll",s:["move down a screen","browse"]}
+];
+var ANT=[
+{w:"concentration",a:["distraction"],ar:"تشتت - تشتيت"},
+{w:"notification",a:["silence","lack of notification"],ar:"صمت - غياب الإشعار"},
+{w:"scroll",a:["stop scrolling"],ar:"يتوقف عن التمرير"}
+];
+var KEYLB={};W.forEach(function(x){KEYLB[x.en]=x});
+function WL(en){return KEYLB[en].lb.replace(/\s*\((n|v|adj|adv)\)$/,"")}
+
+/* ===== helpers ===== */
+function rnd(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(pool,n,not){return rnd(pool.filter(function(x){return not.indexOf(x)<0})).slice(0,n)}
+function nAr(s){return s.replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ئ/g,"ي").replace(/[^\u0621-\u064Aa-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
+function nEn(s){s=s.toLowerCase().replace(/\(d\)|\(ed\)|\(ted\)/g,"").replace(/[^a-z0-9 \-]/g," ").replace(/\s+/g," ").trim();return s.replace(/^(to|a|an|the) /,"")}
+function arOK(t,list){t=nAr(t);if(!t)return false;return list.some(function(a){a=nAr(a);return t===a||(t.length>=3&&t.indexOf(a)>=0)||(t.length>=4&&a.indexOf(t)>=0)})}
+function enOK(t,list){t=nEn(t);if(!t)return false;return list.some(function(a){return nEn(a)===t})}
+
+/* ===== question bank ===== */
+function bank(){
+ var Q=[],allEn=W.map(function(w){return w.lb.replace(/\s*\((n|v|adj|adv)\)$/,"")}),allAr=W.map(function(w){return w.short||w.ar});
+ W.forEach(function(w,i){
+  var en=allEn[i],ar=w.short||w.ar,note=w.lb+" = "+w.ar;
+  Q.push({s:"ar2en",tag:"عربي ← إنجليزي",ask:"إيه الكلمة الإنجليزي؟",p:ar,pl:"ar",t:"mc",a:en,o:pick(allEn,3,[en]).concat([en]),ol:"en",note:note});
+  Q.push({s:"en2ar",tag:"إنجليزي ← عربي",ask:"إيه معنى الكلمة؟",p:en,pl:"en",t:"mc",a:ar,o:pick(allAr,3,[ar]).concat([ar]),ol:"ar",note:note});
+  Q.push({s:"type_en",tag:"اكتب بالإنجليزي",ask:"اكتب الكلمة بالإنجليزي:",p:ar,pl:"ar",t:"ty",a:en,acc:w.ev,tl:"en",note:note});
+  Q.push({s:"type_ar",tag:"اكتب بالعربي",ask:"اكتب المعنى بالعربي:",p:en,pl:"en",t:"ty",a:w.ar,acc:w.ak,tl:"ar",note:note});
+ });
+ var defTxt=DEF.map(function(d){return d.d});
+ DEF.forEach(function(d){
+  var w=KEYLB[d.w],lab=WL(d.w);
+  Q.push({s:"def",tag:"تعريف",ask:"التعريف ده لأنهي كلمة؟",p:d.d,pl:"def",t:"mc",a:lab,o:pick(allEn,3,[lab]).concat([lab]),ol:"en",note:w.lb+" = "+w.ar});
+  Q.push({s:"def",tag:"تعريف",ask:"إيه تعريف الكلمة دي؟",p:lab,pl:"en",t:"mc",a:d.d,o:pick(defTxt,3,[d.d]).concat([d.d]),ol:"def",note:w.lb+" = "+w.ar});
+  Q.push({s:"def",tag:"تعريف (كتابة)",ask:"اكتب الكلمة اللي ليها التعريف ده:",p:d.d,pl:"def",t:"ty",a:lab,acc:w.ev,tl:"en",note:w.lb+" = "+w.ar});
+ });
+ var allSyn=[];SYN.forEach(function(x){allSyn=allSyn.concat(x.s)});
+ var allAnt=[];ANT.forEach(function(x){allAnt=allAnt.concat(x.a)});
+ SYN.forEach(function(x){
+  var lab=WL(x.w);
+  x.s.forEach(function(sy){
+   var bad=allEn.concat(allAnt).filter(function(y){return allSyn.indexOf(y)<0&&y!==lab});
+   Q.push({s:"syn",tag:"مرادف",ask:"إيه مرادف ("+lab+")؟",p:lab,pl:"en",t:"mc",a:sy,o:pick(bad,3,[sy]).concat([sy]),ol:"en",note:"المرادفات في الكتاب: "+x.s.join(", ")});
+  });
+  Q.push({s:"syn",tag:"مرادف (كتابة)",ask:"اكتب مرادف للكلمة دي (أي واحد من الكتاب):",p:lab,pl:"en",t:"ty",a:x.s.join(" / "),acc:x.s,tl:"en",note:"المرادفات في الكتاب: "+x.s.join(", ")});
+ });
+ ANT.forEach(function(x){
+  var lab=WL(x.w);
+  x.a.forEach(function(an){
+   var bad=allEn.concat(allSyn).filter(function(y){return allAnt.indexOf(y)<0&&y!==lab});
+   Q.push({s:"ant",tag:"مضاد",ask:"إيه عكس ("+lab+")؟",p:lab,pl:"en",t:"mc",a:an,o:pick(bad,3,[an]).concat([an]),ol:"en",note:"المضاد في الكتاب: "+x.a.join(", ")+" ("+x.ar+")"});
+  });
+  Q.push({s:"ant",tag:"مضاد (كتابة)",ask:"اكتب عكس الكلمة دي (من الكتاب):",p:lab,pl:"en",t:"ty",a:x.a.join(" / "),acc:x.a,tl:"en",note:"المضاد في الكتاب: "+x.a.join(", ")+" ("+x.ar+")"});
+  Q.push({s:"ant",tag:"مضاد",ask:"أنهي كلمة عكسها ("+x.a[0]+")؟",p:x.a[0],pl:"en",t:"mc",a:lab,o:pick(allEn,3,[lab]).concat([lab]),ol:"en",note:x.a[0]+" عكس "+lab});
+ });
+ return Q;
+}
+var BANK=bank();
+
+/* ===== state ===== */
+var S={list:[],i:0,score:0,miss:[],done:false},LASTMISS=[];
+function $(id){return document.getElementById(id)}
+function show(id){["home","quiz","result"].forEach(function(x){$(x).style.display=(x===id?"block":"none")});window.scrollTo(0,0)}
+$("nQ").textContent=BANK.length;$("nWords").textContent=W.length;
+
+function build(m){
+ var L;
+ if(m==="full")L=BANK.slice();
+ else if(m==="quick")L=rnd(BANK).slice(0,25);
+ else if(m==="mix"){var mc=rnd(BANK.filter(function(q){return q.t==="mc"})).slice(0,9),ty=rnd(BANK.filter(function(q){return q.t==="ty"})).slice(0,6);L=mc.concat(ty)}
+ else if(m==="retry")L=LASTMISS.slice();
+ else L=BANK.filter(function(q){return q.s===m});
+ return rnd(L);
+}
+function start(m){
+ var L=build(m);if(!L.length)return;
+ S={list:L,i:0,score:0,miss:[],done:false};
+ show("quiz");render();
+}
+function cls(l){return l==="en"?" en":""}
+function render(){
+ var q=S.list[S.i];
+ $("qi").textContent=S.i+1;$("qt").textContent=S.list.length;$("sc").textContent=S.score;
+ $("bar").style.width=(S.i/S.list.length*100)+"%";
+ $("tag").textContent=q.tag;$("ask").textContent=q.ask;
+ var p=$("prompt");p.textContent=q.p;p.className="prompt"+(q.pl==="en"?" en":"")+(q.pl==="def"?" en def":"");
+ var fb=$("fb");fb.className="fb";fb.innerHTML="";$("next").style.display="none";
+ var area=$("area");area.innerHTML="";S.ans=false;
+ if(q.t==="mc"){
+  var d=document.createElement("div");d.className="opts";
+  rnd(q.o).forEach(function(o){
+   var b=document.createElement("button");b.className="opt"+(q.ol==="ar"?"":" en");b.textContent=o;
+   b.onclick=function(){answer(q,o===q.a,b,o)};d.appendChild(b);
+  });
+  area.appendChild(d);
+ }else{
+  var inp=document.createElement("input");inp.className="inp"+cls(q.tl);inp.id="inp";inp.autocomplete="off";inp.autocapitalize="off";inp.spellcheck=false;
+  inp.placeholder=q.tl==="en"?"type in English":"اكتب هنا";
+  var go=document.createElement("button");go.className="go";go.textContent="تأكيد";
+  function sub(){if(S.ans)return;if(!inp.value.trim()){inp.focus();return}
+   var ok=q.tl==="en"?enOK(inp.value,q.acc):arOK(inp.value,q.acc);
+   inp.disabled=true;inp.className+=ok?" ok":" bad";go.style.display="none";answer(q,ok,null,inp.value)}
+  go.onclick=sub;inp.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();sub()}};
+  area.appendChild(inp);area.appendChild(go);
+  setTimeout(function(){inp.focus()},50);
+ }
+}
+function answer(q,ok,btn,val){
+ if(S.ans)return;S.ans=true;
+ if(ok)S.score++;else S.miss.push(q);
+ if(q.t==="mc"){
+  var bs=document.querySelectorAll(".opt");
+  [].forEach.call(bs,function(b){b.disabled=true;if(b.textContent===q.a)b.classList.add("ok")});
+  if(!ok&&btn)btn.classList.add("bad");
+ }
+ var fb=$("fb");fb.className="fb "+(ok?"ok":"bad");
+ var h=ok?"✔ صح!":"✘ غلط";
+ h+=ok?"":' الإجابة: <span class="ans">'+esc(q.a)+"</span>";
+ fb.innerHTML=h+'<div class="note">'+esc(q.note)+"</div>";
+ $("sc").textContent=S.score;
+ var n=$("next");n.style.display="block";n.textContent=(S.i+1>=S.list.length)?"شوف النتيجة":"التالي";n.focus&&n.focus();
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function nextQ(){
+ if(!S.ans)return;
+ S.i++;if(S.i>=S.list.length)finish();else render();
+}
+function finish(){
+ LASTMISS=S.miss.slice();$("retryBtn").style.display=LASTMISS.length?"block":"none";
+ var n=S.list.length,pc=Math.round(S.score/n*100);
+ $("rscore").textContent=S.score+" / "+n;$("rpct").textContent=pc+"%";
+ $("rmsg").textContent=pc===100?"ممتاز! درجة كاملة 🏆":pc>=85?"شغل عالي، قرّبت على الكمال 👏":pc>=65?"كويس، راجع الأخطاء وكمّل 💪":"محتاج مراجعة تانية، متقلقش وجرّب تاني 📚";
+ var m=$("mist");m.innerHTML="";
+ if(S.miss.length){
+  m.innerHTML="<h2>الأخطاء ("+S.miss.length+")</h2>";
+  S.miss.forEach(function(q){var d=document.createElement("div");d.className="mi";d.innerHTML=esc(q.p)+' ← <span class="e">'+esc(q.a)+'</span><div class="note" style="color:#9fb0d0;font-size:12.5px">'+esc(q.note)+"</div>";m.appendChild(d)});
+ }
+ $("retry2").style.display=S.miss.length?"block":"none";
+ show("result");
+}
+[].forEach.call(document.querySelectorAll("[data-m]"),function(b){b.onclick=function(){start(b.getAttribute("data-m"))}});
+$("next").onclick=nextQ;
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&$("quiz").style.display==="block"&&S.ans&&document.activeElement!==$("next")){e.preventDefault();nextQ()}});
+$("quit").onclick=function(){if(confirm("تخرج من الامتحان؟"))show("home")};
+$("again").onclick=function(){show("home")};
+$("retry2").onclick=function(){start("retry")};
+$("share").onclick=function(){
+ var u=location.href.split("#")[0],t="امتحان مفردات تفاعلي (Sakina Studio)";
+ if(navigator.share){navigator.share({title:t,url:u}).catch(function(){})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){$("share").textContent="تم نسخ الرابط ✔"})}
+ else prompt("انسخ الرابط:",u);
+};
+show("home");
+</script>
+</body>
+</html>
