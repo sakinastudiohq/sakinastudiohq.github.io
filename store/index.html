@@ -231,68 +231,44 @@
 </head>
 <body>
 <script>
-/* ── جسر الفورم الثابت: google.script.run -> POST على doPost ── */
+/* ── جسر الفورم الثابت: google.script.run -> JSONP على deployment المنصة ── */
 (function () {
-  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzNfsAwJZUgxudIx5W9dxwgcU85nCqLM6z-ZcY9lXIiQkXsMwCVHkSDVC_HN1KnlmGq/exec';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwhHEdnLM18VnvDQX6cnjqtdjB4HWGUmMpB47ZfPGuCjPdMmIxQ0110l4Z6quaZphgm/exec';
+  var JSONP_KEY = 'sk9Qx2Lm7Tp4';
   var seq = 0, frame = null, waiting = {};
   var TIMEOUT_MS = 60000;
 
-  function ensureFrame() {
-    if (frame && frame.parentNode) return frame;
-    frame = document.createElement('iframe');
-    frame.name = 'gs_post_' + Math.floor(Math.random() * 1e9);
-    frame.style.cssText = 'position:absolute;width:0;height:0;border:0;left:-9999px;top:-9999px';
-    frame.setAttribute('aria-hidden', 'true');
-    frame.setAttribute('tabindex', '-1');
-    document.body.appendChild(frame);
-    return frame;
-  }
-
-  function field(form, name, value) {
-    var i = document.createElement('input');
-    i.type = 'hidden'; i.name = name; i.value = value;
-    form.appendChild(i);
-  }
-
   function post(fn, args, done) {
-    var rid = 'r' + (++seq) + '_' + Math.random().toString(36).slice(2);
-    waiting[rid] = done;
-    var fr = ensureFrame();
-    var f = document.createElement('form');
-    f.method = 'POST'; f.action = ENDPOINT; f.target = fr.name; f.acceptCharset = 'UTF-8';
-    f.style.display = 'none';
-    field(f, 'rid', rid);
-    field(f, 'fn', fn);
-    field(f, 'args', JSON.stringify(args || []));
-    document.body.appendChild(f);
-    try { f.submit(); } catch (e) { try { f.requestSubmit(); } catch (e2) {} }
-    setTimeout(function () { try { f.parentNode.removeChild(f); } catch (e) {} }, 5000);
-    setTimeout(function () {
-      if (!waiting[rid]) return;
-      delete waiting[rid];
-      done({ __timeout: true });
-    }, TIMEOUT_MS);
+    var rid = 'j' + (++seq) + '_' + Math.random().toString(36).slice(2);
+    var name = '__gsj_' + rid;
+    var s = document.createElement('script');
+    var finished = false;
+    function finish(o) {
+      if (finished) return;
+      finished = true;
+      try { delete window[name]; } catch (e) {}
+      try { if (s.parentNode) s.parentNode.removeChild(s); } catch (e) {}
+      done(o);
+    }
+    window[name] = function (d) { finish(d); };
+    s.onerror = function () { finish({ ok: false, error: 'network' }); };
+    s.src = ENDPOINT + '?fn=' + encodeURIComponent(fn) +
+            '&k=' + encodeURIComponent(JSONP_KEY) +
+            '&rid=' + encodeURIComponent(rid) +
+            '&callback=' + encodeURIComponent(name) +
+            '&args=' + encodeURIComponent(JSON.stringify(args || []));
+    document.body.appendChild(s);
+    setTimeout(function () { finish({ __timeout: true }); }, TIMEOUT_MS);
   }
-
-  window.addEventListener('message', function (ev) {
-    var d = ev.data, o;
-    if (typeof d !== 'string' || d.indexOf('__gs') < 0) return;
-    try { o = JSON.parse(d); } catch (e) { return; }
-    if (!o || !o.__gs) return;
-    var cb = waiting[o.__gs];
-    if (!cb) return;
-    delete waiting[o.__gs];
-    cb(o);
-  });
 
   function makeRunner() {
-    var succ = null, fail = null;
+    var succ = null, fail = null, proxy = null;
     var api = {
-      withSuccessHandler: function (f) { succ = f; return api; },
-      withFailureHandler: function (f) { fail = f; return api; },
-      withUserObject: function () { return api; }
+      withSuccessHandler: function (f) { succ = f; return proxy; },
+      withFailureHandler: function (f) { fail = f; return proxy; },
+      withUserObject: function () { return proxy; }
     };
-    return new Proxy(api, {
+    proxy = new Proxy(api, {
       get: function (target, key) {
         if (key in target) return target[key];
         if (typeof key !== 'string') return undefined;
@@ -307,10 +283,11 @@
             if (fl) { try { fl({ message: (res && res.error) || 'network' }); } catch (e) {} }
             else if (s) { try { s(null); } catch (e) {} }
           });
-          return api;
+          return proxy;
         };
       }
     });
+    return proxy;
   }
 
   window.google = window.google || {};
@@ -1666,7 +1643,6 @@
 </script>
 </body>
 </html>
-
 
 
 
