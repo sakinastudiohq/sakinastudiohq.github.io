@@ -153,8 +153,6 @@
   }
 
 </style>
-</head>
-<body data-auto="false
 <script>
 (function () {
   var seq = 0;
@@ -169,13 +167,13 @@
       .catch(function () { done({ ok: false, error: 'network' }); });
   }
   function makeRunner() {
-    var succ = null, fail = null;
+    var succ = null, fail = null, self = null;
     var api = {
-      withSuccessHandler: function (f) { succ = f; return api; },
-      withFailureHandler: function (f) { fail = f; return api; },
-      withUserObject: function () { return api; }
+      withSuccessHandler: function (f) { succ = f; return self; },
+      withFailureHandler: function (f) { fail = f; return self; },
+      withUserObject: function () { return self; }
     };
-    return new Proxy(api, {
+    self = new Proxy(api, {
       get: function (target, key) {
         if (key in target) return target[key];
         if (typeof key !== 'string') return undefined;
@@ -187,17 +185,19 @@
             if (fl) { try { fl({ message: (res && res.error) || 'network' }); } catch (e) {} }
             else if (s) { try { s(null); } catch (e) {} }
           });
-          return api;
+          return self;
         };
       }
     });
+    return self;
   }
   window.google = window.google || {};
   window.google.script = window.google.script || {};
   window.google.script.run = makeRunner();
 })();
 </script>
-">
+</head>
+<body data-auto="false">
 <header><div class="wrap"><div class="nav">
   
   <div class="brand">منصة أحمد للخدمات الدراسية<small>AHMED ELMANSY</small></div>
@@ -217,7 +217,7 @@
   </div>
   <div class="note">الصفحة دي بتعرض حالة طلباتك بس، ومحدش يقدر يشوفها غير بإيميلك ورقم الواتساب اللي سجلت بيهم.</div>
   <div class="card" style="margin-top:14px;padding:16px">
-    <a id="editLink" class="editbtn" target="_top" href="../edit/">تعديل بيانات الدخول</a>
+    <a id="editLink" class="editbtn" target="_top" href="">تعديل بيانات الدخول</a>
   </div>
 </div>
 <script>
@@ -450,6 +450,5 @@
 </script>
 </body>
 </html>
-
 
 
