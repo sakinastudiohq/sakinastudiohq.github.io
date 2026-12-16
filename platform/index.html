@@ -754,7 +754,7 @@
     var p = itemAt(cart.plat);
     if (p) out.push({ label: p.t, detail: p.d, price: Number(p.p) || 0, kind: 'platform' });
     var r = rqItem();
-    if (r) out.push({ label: rqLabel(), detail: rqPicked.length ? ('المواد: ' + rqPicked.join('، ')) : 'اختار المواد تحت', price: (rqPicked.length ? rqPrice() : (Number(r.p) || 0)), kind: 'research' });
+    if (r) out.push({ label: rqLabel(), detail: rqPicked.length ? ('المواد: ' + rqPicked.join('، ')) : 'اختار المواد تحت', price: (rqPicked.length ? rqPrice() : 0), kind: 'research' });
     return out;
   }
   function totalOf() { var t = 0; chosen().forEach(function (x) { t += x.price; }); return t; }
