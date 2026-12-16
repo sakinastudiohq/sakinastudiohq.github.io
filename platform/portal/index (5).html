@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<base target="_top">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#0e1a2f; --navy2:#16263f; --gold:#c9a45c; --gold2:#e8cf95; --ivory:#f8f4ea; --ink:#18202f; --mut:#667084; --line:#e4dccb; --bg:#f3eee3; --acc:#b08a3e; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: Tahoma, "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--ink); margin: 0; line-height: 1.8; }
+  header { background: var(--navy); border-bottom: 2px solid var(--gold); }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 18px; }
+  .nav { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+  .logo { width: 42px; height: 42px; flex: none; }
+  .brand { font-weight: bold; color: #fff; line-height: 1.3; }
+  .brand small { display: block; font-weight: normal; font-size: 11px; letter-spacing: 2px; color: var(--gold2); direction: ltr; text-align: right; }
+  .nav a { margin-inline-start: auto; color: var(--navy); background: linear-gradient(135deg, var(--gold2), var(--gold)); text-decoration: none; font-size: 14px; font-weight: bold; padding: 9px 16px; border-radius: 10px; touch-action: manipulation; white-space: nowrap; }
+  .hero { margin-top: 22px; padding: 34px 26px; border-radius: 18px; background: radial-gradient(circle at 15% 0%, #23385c 0%, var(--navy) 62%); color: #fff; border: 1px solid #2b3f63; }
+  .hero h1 { font-size: 27px; line-height: 1.45; margin: 0 0 10px; color: #fff; }
+  .hero h1:after { content: ""; display: block; width: 54px; height: 3px; background: var(--gold); border-radius: 2px; margin-top: 12px; }
+  .hero p { color: #d6dcea; margin: 0; max-width: 560px; font-size: 16px; }
+  .track { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 16px 20px; background: #fff; border: 2px solid var(--gold); border-radius: 14px; text-decoration: none; color: var(--ink); touch-action: manipulation; }
+  .track b { display: block; font-size: 16px; }
+  .track span { color: var(--mut); font-size: 13.5px; }
+  .track em { font-style: normal; font-weight: bold; background: var(--navy); color: var(--gold2); padding: 9px 16px; border-radius: 10px; white-space: nowrap; font-size: 14px; }
+  h2 { font-size: 18px; margin: 34px 0 12px; color: var(--navy); }
+  h2:before { content: ""; display: inline-block; width: 6px; height: 18px; background: var(--gold); border-radius: 3px; margin-inline-end: 8px; vertical-align: -3px; }
+  .svc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .svc button { font: inherit; text-align: right; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; cursor: pointer; color: var(--ink); touch-action: manipulation; }
+  .svc button b { display: block; font-size: 16px; color: var(--navy); }
+  .svc button span { color: var(--mut); font-size: 13px; }
+  .svc button em { display: block; font-style: normal; margin-top: 8px; font-weight: bold; color: var(--acc); }
+  .svc button.on { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); background: #fffaf0; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; counter-reset: s; }
+  .steps div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; font-size: 14px; color: var(--mut); }
+  .steps div b { display: block; color: var(--navy); margin-bottom: 2px; }
+  .steps div:before { counter-increment: s; content: counter(s); display: inline-block; width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 50%; background: var(--navy); color: var(--gold2); font-size: 13px; margin-bottom: 8px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; box-shadow: 0 6px 22px rgba(14,26,47,.06); }
+  label { display: block; font-weight: bold; font-size: 14px; margin: 16px 0 4px; }
+  label:first-child { margin-top: 0; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  input[type=text], input[type=tel], input[type=email], textarea, select { width: 100%; padding: 12px; border: 1px solid #d9d0bc; border-radius: 10px; font: inherit; font-size: 16px; background: #fffdf8; }
+  textarea { resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+  .hint { color: var(--mut); font-size: 12.5px; margin-top: 4px; }
+  .check { display: flex; gap: 12px; align-items: flex-start; font-weight: normal; margin-top: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #fffdf8; cursor: pointer; touch-action: manipulation; }
+  .check input { margin: 3px 0 0; width: 24px; height: 24px; flex: none; accent-color: var(--navy); cursor: pointer; }
+  button.main { width: 100%; margin-top: 20px; padding: 15px; font: inherit; font-weight: bold; border: 0; border-radius: 12px; background: linear-gradient(135deg, var(--navy2), var(--navy)); color: var(--gold2); cursor: pointer; touch-action: manipulation; }
+  button.main[disabled] { opacity: .5; cursor: not-allowed; }
+  .review-box { margin-top: 18px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--ivory); }
+  .review-box h3 { margin: 0 0 6px; font-size: 17px; color: var(--gold2); }
+  .review-box h3:before { content: ""; display: inline-block; width: 6px; height: 16px; background: var(--gold); border-radius: 3px; margin-inline-end: 8px; vertical-align: -2px; }
+  .review-box p { margin: 0 0 14px; color: var(--mut); font-size: 13px; line-height: 1.85; }
+  .rv-label { font-weight: bold; font-size: 14px; margin: 16px 0 8px; color: var(--ink); }
+  .rv-stars { display: flex; gap: 8px; direction: ltr; justify-content: center; margin: 4px 0 0; }
+  .rv-stars button { width: auto; flex: 1 1 0; background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 12px; padding: 10px 0; font-size: 22px; line-height: 1; color: #6f8199; cursor: pointer; touch-action: manipulation; }
+  .rv-stars button.on { background: linear-gradient(135deg, var(--gold2), var(--gold)); border-color: var(--gold); color: #0a1a2f; }
+  .rv-pick { text-align: center; font-size: 13px; color: var(--mut); margin-top: 8px; }
+  .review-box button.main { margin-top: 18px; }
+  .msg { margin-top: 14px; padding: 12px; border-radius: 10px; font-size: 14px; }  .msg { margin-top: 14px; padding: 12px; border-radius: 10px; font-size: 14px; }
+  .ok { background: #e6f2e7; color: #1d5c22; } .err { background: #f8e4e2; color: #a12a22; }
+  .hidden { display: none; }
+  .step2 { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 18px; }
+  .sum { background: var(--ivory); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-top: 18px; font-size: 14px; }
+  .sum b { font-size: 16px; color: var(--navy); }
+  .trust { color: var(--mut); font-size: 13px; margin: 22px 0 40px; line-height: 1.9; }
+  .selftest { background: #fbf1d6; color: #5b4a25; border-radius: 8px; padding: 8px 12px; font-size: 13px; margin-bottom: 14px; }
+  @media (max-width: 640px) { .svc, .steps, .row2 { grid-template-columns: 1fr; } .hero h1 { font-size: 23px; } .hero { padding: 26px 20px; } .track { flex-direction: column; align-items: stretch; text-align: center; } .brand small { font-size: 10px; } }
+
+  h1 { font-size: 24px; margin: 30px 0 6px; color: var(--navy); }
+  .intro { color: var(--mut); margin: 0 0 18px; }
+  #track { letter-spacing: 2px; text-transform: uppercase; }
+  .result { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .big { font-size: 17px; font-weight: bold; margin-bottom: 4px; color: var(--navy); }
+  .meta { color: var(--mut); font-size: 13px; }
+  .tl { list-style: none; margin: 18px 0 4px; padding: 0; }
+  .tl li { position: relative; padding: 0 30px 14px 0; color: var(--mut); font-size: 14px; }
+  .tl li:before { content: ""; position: absolute; right: 0; top: 6px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); background: #fff; }
+  .tl li:after { content: ""; position: absolute; right: 6px; top: 22px; bottom: -2px; width: 2px; background: var(--line); }
+  .tl li:last-child:after { display: none; }
+  .oh { margin: 16px 0 4px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .oh b { font-size: 14px; }
+  .oh ul { list-style: none; margin: 8px 0 0; padding: 0; }
+  .oh li { font-size: 13px; line-height: 1.95; color: #333; }
+  .oh li span { color: var(--mut); font-size: 12px; }
+  .msgs { list-style: none; margin: 8px 0; padding: 0; }
+  .msgs li { margin: 10px 0; font-size: 13px; }
+  .msgs li span { color: var(--mut); font-size: 11px; }
+  .msgs li div { background: #f6f2e6; border-radius: 10px; padding: 8px 10px; margin-top: 3px; }
+  .msgs li.me div { background: #eaf1ff; }
+  .msgs li div { color: #14181f; }
+  .tl li.done { color: var(--ink); } .tl li.done:before { background: var(--navy); border-color: var(--navy); }
+  .tl li.now { color: var(--ink); font-weight: bold; } .tl li.now:before { border-color: var(--gold); background: var(--gold); }
+  .tl li.stop:before { border-color: #a12a22; background: #a12a22; }
+  .spin { display:inline-block; width:14px; height:14px; border:2px solid rgba(10,26,47,.28); border-top-color:#0a1a2f; border-radius:50%; animation:sp .9s linear infinite; vertical-align:-2px; margin-left:8px; }
+  #go.busy { opacity:.9; cursor:progress; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  .note { color: var(--mut); font-size: 12.5px; margin: 18px 0 40px; line-height: 1.9; }
+
+  /* ===== dark navy/gold theme ===== */
+  :root { --navy:#0a1a2f; --navy2:#16263f; --gold:#e3c05a; --gold2:#f0dba5; --ivory:#122540; --ink:#eaf1fa; --mut:#9db0c8; --line:#22344f; --bg:#0a1a2f; --acc:#e3c05a; }
+  body { background: #0a1a2f radial-gradient(circle at 12% 0%, #17273f 0%, #0a1a2f 58%) fixed; color: var(--ink); font-family: 'Cairo', Tahoma, 'Segoe UI', Arial, sans-serif; }
+  header { background: #0b1a30; border-bottom: 2px solid var(--gold); }
+  .track { background: var(--card, #0f2038); background: #0f2038; border-color: var(--gold); color: var(--ink); }
+  .track span { color: var(--mut); }
+  .track em { background: #122540; color: var(--gold2); }
+  h1, h2, .big, .sum b, .steps div b, .svc button b { color: var(--gold2); }
+  .svc button, .steps div, .card { background: #0f2038; border-color: var(--line); color: var(--ink); box-shadow: none; }
+  .svc button.on { background: #122540; border-color: var(--gold); box-shadow: 0 0 0 2px rgba(227,192,90,.35); }
+  .steps div:before { background: #122540; color: var(--gold2); }
+  input[type=text], input[type=tel], input[type=email], textarea, select { background: #0d1e35; color: var(--ink); border-color: var(--line); }
+  .check { background: #0d1e35; border-color: var(--line); }
+  .check input { accent-color: var(--gold); }
+  .sum { background: #122540; border-color: var(--line); }
+  button.main { background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #0a1a2f; }
+  .ok { background: #12351f; color: #8fe0a0; }
+  .err { background: #3a1614; color: #ff9b90; }
+  .selftest { background: #3a2e12; color: #f2d68c; }
+  .tl li:before { background: #0a1a2f; border-color: var(--line); }
+  .trust, .hint, .meta, .intro { color: var(--mut); }
+
+  /* ===== design pass: unified premium layer ===== */
+  header{ background:linear-gradient(180deg,rgba(9,20,36,.97),rgba(8,17,31,.93)); border-bottom:0; box-shadow:0 1px 0 rgba(227,192,90,.20),0 16px 34px rgba(0,0,0,.35); }
+  .wrap{ max-width:600px; }
+  .brand{ font-size:17px; }
+  .nav a{ background:linear-gradient(135deg,var(--gold2),var(--gold)); color:#0a1a2f; border-radius:999px; font-size:13.5px; padding:9px 18px; }
+  h1{ font-size:clamp(22px,4.4vw,28px); color:var(--gold2); letter-spacing:-.2px; }
+  .intro{ font-size:15px; }
+  a.editbtn{ display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:12px;background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#c9a227);color:#0a1a2f;font-weight:900;font-size:16.5px;text-decoration:none;box-shadow:0 14px 30px rgba(201,162,39,.20);letter-spacing:.2px }
+  a.editbtn:active{ transform:scale(.995) }
+  .card{ background:linear-gradient(180deg,#0f2038,#0d1c31); border:1px solid rgba(227,192,90,.20); border-radius:18px; box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 22px 50px rgba(0,0,0,.32); padding:24px; }
+  label{ font-size:13.5px; color:var(--gold2); }
+  input[type=text],input[type=tel],input[type=email],textarea,select{ border-radius:12px; border-color:rgba(227,192,90,.20); background:#0b1a2e; }
+  button.main{ background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#c9a227); color:#0a1a2f; border-radius:12px; font-weight:900; box-shadow:0 14px 30px rgba(201,162,39,.20); }
+  .result{ border-top:1px solid rgba(227,192,90,.14); margin-top:26px; padding-top:20px; }
+  .big{ font-size:19px; color:var(--gold2); }
+  .meta{ font-size:13px; line-height:1.9; }
+  .tl{ margin:20px 0 6px; }
+  .tl li{ padding:0 32px 16px 0; font-size:14px; }
+  .tl li:before{ width:16px; height:16px; border-color:rgba(227,192,90,.25); }
+  .tl li:after{ background:rgba(227,192,90,.16); }
+  .tl li.done:before{ background:var(--gold); border-color:var(--gold); }
+  .tl li.done{ color:#eaf1fa; }
+  .tl li.now:before{ box-shadow:0 0 0 4px rgba(227,192,90,.18); }
+  .note{ font-size:12.5px; }
+  @media (max-width:640px){
+    .wrap{ padding:0 16px; }
+    .card{ padding:20px 16px; border-radius:16px; }
+    h1{ font-size:23px; }
+    .big{ font-size:17.5px; }
+  }
+
+</style>
+</head>
+<body data-auto="false
+<script>
+(function () {
+  var seq = 0;
+  function post(fn, args, done) {
+    var rid = 'q' + (++seq) + '_' + Math.random().toString(36).slice(2);
+    fetch('https://sakina-orders.netlify.app/.netlify/functions/gs', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fn: fn, args: args || [], rid: rid, k: 'sk9Qx2Lm7Tp4' })
+    }).then(function (r) { return r.json(); })
+      .then(function (o) { done(o || { ok: false, error: 'bad response' }); })
+      .catch(function () { done({ ok: false, error: 'network' }); });
+  }
+  function makeRunner() {
+    var succ = null, fail = null;
+    var api = {
+      withSuccessHandler: function (f) { succ = f; return api; },
+      withFailureHandler: function (f) { fail = f; return api; },
+      withUserObject: function () { return api; }
+    };
+    return new Proxy(api, {
+      get: function (target, key) {
+        if (key in target) return target[key];
+        if (typeof key !== 'string') return undefined;
+        return function () {
+          var s = succ, fl = fail, a = Array.prototype.slice.call(arguments);
+          succ = null; fail = null;
+          post(key, a, function (res) {
+            if (res && res.ok) { if (s) { try { s(res.result); } catch (e) {} } return; }
+            if (fl) { try { fl({ message: (res && res.error) || 'network' }); } catch (e) {} }
+            else if (s) { try { s(null); } catch (e) {} }
+          });
+          return api;
+        };
+      }
+    });
+  }
+  window.google = window.google || {};
+  window.google.script = window.google.script || {};
+  window.google.script.run = makeRunner();
+})();
+</script>
+">
+<header><div class="wrap"><div class="nav">
+  
+  <div class="brand">منصة أحمد للخدمات الدراسية<small>AHMED ELMANSY</small></div>
+  <a target="_top" href="">طلب جديد</a>
+</div></div></header>
+<div class="wrap">
+  <h1>متابعة طلبك</h1>
+  <p class="intro">اكتب إيميلك ورقم الواتساب اللي سجلت بيهم، وهتشوف كل طلباتك وحالة كل واحد.</p>
+  <div class="card">
+    <label for="email">إيميلك</label>
+    <input type="email" id="email" dir="ltr" autocomplete="email" value="">
+    <label for="phone">رقم الواتساب</label>
+    <input type="tel" id="phone" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" value="">
+    <button class="main" id="go" type="button">شوف حالة طلبي</button>
+    <div id="msg"></div>
+    <div id="result" class="result hidden"></div>
+  </div>
+  <div class="note">الصفحة دي بتعرض حالة طلباتك بس، ومحدش يقدر يشوفها غير بإيميلك ورقم الواتساب اللي سجلت بيهم.</div>
+  <div class="card" style="margin-top:14px;padding:16px">
+    <a id="editLink" class="editbtn" target="_top" href="../edit/">تعديل بيانات الدخول</a>
+  </div>
+</div>
+<script>
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  var STEPS = ['استلمت طلبك', 'براجع طلبك', 'الطلب اتقبل', 'الدفع اتسجل', 'الشغل شغال', 'الطلب خلص', 'اتسلّم'];
+  function stepIndex(st) { return st === 'مؤكد' ? 1 : st === 'مقبول' ? 2 : st === 'مدفوع' ? 3 : (st === 'شغال' || st === 'واقف') ? 4 : st === 'خلص' ? 5 : st === 'مسلّم' ? 6 : -1; }
+  function statusView(r) {
+    var st = r.status, big = '', sub = '';
+    if (st === 'بانتظار الكود' || st === 'محتاج تأكيد إيميل') st = 'بانتظار المراجعة';
+    var paidAmt = Number(r.paidAmount) || 0;
+    var totAmt = (r.totalMoney === null || r.totalMoney === undefined) ? (parseInt(r.price, 10) || 0) : Number(r.totalMoney);
+    var dueAmt = (r.dueNow === null || r.dueNow === undefined) ? null : Number(r.dueNow);
+    var restAmt = (r.remaining === null || r.remaining === undefined) ? null : Number(r.remaining);
+    var restShow = (restAmt !== null && isFinite(restAmt) && restAmt > 0) ? restAmt : null;
+    var leftAll = Math.max(0, totAmt - paidAmt);
+    var remDue = leftAll;
+    if (st === 'بانتظار الدفع' && paidAmt > 0 && totAmt > 0 && paidAmt >= totAmt) { big = 'تم السداد كامل ✓'; sub = 'دفعك كله اتسجل — شكرًا ليك.'; }
+    else if (st === 'بانتظار الدفع' && paidAmt > 0) { big = 'تم استلام دفعتك الأولى ✓'; sub = 'المتبقي: ' + (restShow === null ? leftAll : restShow) + ' جنيه' + (restAmt > 0 ? ' — بتتسدد عند التسليم.' : '.'); }
+    else if (st === 'بانتظار الدفع') { big = 'طلبك مستني الدفع'; var needNow = (dueAmt !== null && isFinite(dueAmt) && dueAmt > 0) ? dueAmt : totAmt; sub = 'المطلوب دلوقتي: ' + needNow + ' جنيه' + (restAmt > 0 ? ('، والمتبقي ' + restAmt + ' جنيه بعد التسليم') : '') + '. تحويل إنستاباي أو فودافون كاش أو فوري على 01005845525 — هسجله وأكلمك على طول.'; }
+    else if (st === 'مؤكد' || st === 'بانتظار المراجعة') { big = 'براجع طلبك'; sub = r.ahead > 0 ? 'فاضل ' + r.ahead + ' طلب قبلك في القائمة.' : 'إنت اللي بعده على طول.'; }
+    else if (st === 'مقبول') { big = 'قبلت طلبك'; sub = 'هبدأ الشغل وهكلمك على واتساب.'; }
+    else if (st === 'مدفوع') { big = 'وصلنا دفعتك'; sub = 'هبدأ الشغل على طول.'; }
+    else if (st === 'شغال') { big = 'شغال على طلبك دلوقتي'; }
+    else if (st === 'واقف') { big = 'الطلب متوقف مؤقتًا'; sub = 'السبب: ' + (r.blockedReason || 'غير محدد') + ' — هكمّل أول ما الإيقاف يتشال.'; }
+    else if (st === 'مسلّم') { big = 'اتسلّم'; sub = 'شكرًا ليك — لو محتاج أي حاجة كلّمني على واتساب.'; }
+    else if (st === 'خلص') { big = 'طلبك خلص'; }
+    else if (st === 'مرفوض') { big = 'طلبك مااتقبلش المرة دي'; sub = 'لو عندك استفسار كلّمني على واتساب.' + (r.blockedReason ? ' السبب: ' + r.blockedReason + '.' : '') + (r.refund ? ' تم استرداد المبلغ (' + r.refund + ').' : (r.paid ? ' المبلغ اللي دفعته هيرجعلك بالكامل — كلّمني على واتساب وأظبطه معاك.' : ' مفيش مبلغ اتدفع، فمفيش حاجة ترجعلك.')); }
+    else if (st === 'ملغي') { big = 'طلبك ملغي'; sub = (r.refund ? ('تم استرداد المبلغ (' + r.refund + ').') : (r.paid ? 'المبلغ اللي دفعته هيرجعلك بالكامل — كلّمني على واتساب وأظبطه معاك.' : 'مفيش مبلغ اتدفع، فمفيش حاجة ترجعلك.')); }
+    else { big = 'طلبك تحت المتابعة'; }
+    if (paidAmt > 0 && st !== 'ملغي' && st !== 'مرفوض' && st !== 'مسلّم' && st !== 'بانتظار الدفع') { if (totAmt > 0 && leftAll <= 0) { big = 'تم السداد كامل ✓'; sub = 'دفعك كله اتسجل — شكرًا ليك.'; } else { big = 'تم استلام دفعتك الأولى ✓'; sub = 'المتبقي: ' + (restShow === null ? leftAll : restShow) + ' جنيه' + (restAmt > 0 ? ' — بتتسدد عند التسليم.' : '.'); } }
+    var canCancel = (st === 'مؤكد' || st === 'بانتظار المراجعة' || st === 'مقبول');
+    var idx = stepIndex(st), tl = '';
+    if (idx >= 0) {
+      tl = '<ul class="tl">' + STEPS.map(function (s, i) {
+        var c = i < idx ? 'done' : (i === idx ? 'now' + (st === 'واقف' ? ' stop' : '') : '');
+        var lbl = (st === 'واقف' && i === 4) ? 'متوقف مؤقتًا' : s;
+        return '<li class="' + c + '">' + lbl + '</li>';
+      }).join('') + '</ul>';
+    }
+    var hist = '';
+    if (r.hist && r.hist.length) {
+      hist = '<div class="oh"><b>سجل التحديثات</b><ul>' + r.hist.slice(-10).map(function (h) {
+        return '<li><span>' + esc(h.at || '') + '</span> · ' + esc(h.line || '') + '</li>';
+      }).join('') + '</ul></div>';
+    }
+    var _nmL = (r.rqNames || []).filter(function (x) { return !!x; });
+    var nmSec = _nmL.length ? ('<div class="meta"><b>أسماء الطلاب (' + _nmL.length + ')</b>: ' + _nmL.map(function (x) { return esc(x); }).join('، ') + '</div>') : '';
+    var pay = '';
+    var cred = r.credCheck ? '<div class="meta">بيانات دخول المنصة: ' + esc(r.credCheck) + '</div>' : '';
+    if (st === 'مقبول' || st === 'مدفوع' || st === 'شغال' || st === 'واقف' || st === 'خلص') pay = '<div class="meta">الدفع: ' + (r.paid ? ('اتسجل' + (remDue > 0 ? ' — المتبقي: ' + remDue + ' جنيه' : '')) : 'لسه متسجلش') + '</div>';
+
+    var review = '';
+    if (st === 'خلص' || st === 'مسلّم') review = '<section class="review-box"><h3>قيّم تجربتك</h3><p>هيظهر للعامة اسمك الأول وحرف من اسمك الأخير مع النجوم وتعليقك — من غير إيميل ولا رقم تواصل. ماتكتبش أي معلومات شخصية في التعليق.</p>' +
+      '<label for="reviewComment">التعليق (اختياري)</label><textarea id="reviewComment" maxlength="800" rows="3" placeholder="اكتب رأيك في الخدمة"></textarea>' +
+      '<div class="rv-label">التقييم</div>' +
+      '<input type="hidden" id="reviewStars" value="5">' +
+      '<div class="rv-stars" id="reviewStarsBtns" role="radiogroup" aria-label="التقييم من 5">' +
+      '<button type="button" data-v="1" aria-label="نجمة واحدة">&#9733;</button>' +
+      '<button type="button" data-v="2" aria-label="نجمتين">&#9733;</button>' +
+      '<button type="button" data-v="3" aria-label="3 نجوم">&#9733;</button>' +
+      '<button type="button" data-v="4" aria-label="4 نجوم">&#9733;</button>' +
+      '<button type="button" data-v="5" aria-label="5 نجوم">&#9733;</button>' +
+      '</div>' +
+      '<div class="rv-pick" id="reviewPick">5 من 5</div>' +
+      '<button id="sendReview" class="main" type="button" data-track="' + esc(r.track) + '">إرسال التقييم</button><div id="reviewMsg" aria-live="polite"></div></section>';
+    var cancelBtn = canCancel ? ('<div style="margin-top:14px"><button type="button" class="editbtn" data-cancel="' + esc(r.track) + '" style="cursor:pointer">إلغاء الطلب</button></div>') : '';
+    var msgsSec = '<section class="review-box" style="margin-top:14px"><h3>رسايلك معانا</h3>' +
+      '<div id="msgs_' + esc(r.track) + '">' + msgsHtml(r.msgs) + '</div>' +
+      '<label for="msgIn_' + esc(r.track) + '">اكتب رسالتك</label>' +
+      '<textarea id="msgIn_' + esc(r.track) + '" rows="2" maxlength="1000" placeholder="اكتب هنا وهنرد عليك من المنصة"></textarea>' +
+      '<button type="button" class="editbtn" data-sendmsg="' + esc(r.track) + '">ابعت الرسالة</button>' +
+      '<div id="msgOut_' + esc(r.track) + '" class="meta"></div></section>';
+    var addInfo = '<section class="review-box" style="margin-top:14px"><h3>ضيف معلومات جديدة</h3>' +
+      '<p class="meta">لو عندك تعليمات من المدرسة أو صورة تحب تضيفها للطلب، اكتبها هنا وهشوفها فورًا.</p>' +
+      '<label for="aiText_' + esc(r.track) + '">الكلام اللي عايز تضيفه</label>' +
+      '<textarea id="aiText_' + esc(r.track) + '" rows="3" maxlength="1000" placeholder="مثال: المدرسة طلبت تعديل عنوان البحث"></textarea>' +
+      '<label for="aiImgs_' + esc(r.track) + '">صور (اختياري — لحد 5)</label>' +
+      '<input type="file" id="aiImgs_' + esc(r.track) + '" accept="image/*" multiple>' +
+      '<div id="aiMsg_' + esc(r.track) + '" class="meta"></div>' +
+      '<button type="button" class="editbtn" data-addinfo="' + esc(r.track) + '">ضيف المعلومات</button></section>';
+    return '<div class="big">' + esc(big) + '</div><div class="meta">' + esc(sub) + '</div>' + tl + hist +
+      '<div class="meta">' + esc(r.name) + ' · ' + esc(r.platform) + ' · ' + esc(r.price) + ' جنيه</div>' +
+      ((dueAmt !== null && isFinite(dueAmt) && dueAmt > 0) ? '<div class="meta"><b>المطلوب دلوقتي: ' + dueAmt + ' جنيه</b></div>' : '') +
+      ((restAmt !== null && isFinite(restAmt) && restAmt > 0) ? '<div class="meta">المتبقي عند التسليم: ' + restAmt + ' جنيه</div>' : '') +
+      nmSec + pay + cred + addInfo + msgsSec + review + cancelBtn;
+
+  }
+  function msgsHtml(list) {
+    if (!list || !list.length) return '<div class="meta">لسه مفيش رسايل.</div>';
+    return '<ul class="msgs">' + list.map(function (m) {
+      var mine = String(m.from || '') === 'عميل';
+      return '<li class="' + (mine ? 'me' : 'them') + '"><span>' + esc(m.at || '') + (mine ? ' · إنت' : ' · المنصة') + '</span><div>' + esc(m.text || '') + '</div></li>';
+    }).join('') + '</ul>';
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    var tr = t.getAttribute('data-sendmsg');
+    if (!tr) return;
+    var box = document.getElementById('msgIn_' + tr);
+    var out = document.getElementById('msgOut_' + tr);
+    var tx = box ? String(box.value || '').trim() : '';
+    if (!tx) { if (out) out.textContent = 'اكتب رسالتك الأول.'; return; }
+    t.disabled = true; if (out) out.textContent = 'بنبعت...';
+    google.script.run.withSuccessHandler(function (r) {
+      t.disabled = false;
+      if (r && r.ok) {
+        var lst = document.getElementById('msgs_' + tr); if (lst) lst.innerHTML = msgsHtml(r.msgs);
+        if (box) box.value = '';
+        if (out) out.textContent = 'اتبعتت ✓';
+      } else { if (out) out.textContent = (r && r.error) || 'حصلت مشكلة، حاول تاني.'; }
+    }).withFailureHandler(function () { t.disabled = false; if (out) out.textContent = 'حصلت مشكلة، حاول تاني.'; })
+      .portalMsgSend(document.getElementById('email').value, document.getElementById('phone').value, tr, tx);
+  });
+  document.getElementById('go').addEventListener('click', function () {
+    var btn = this; btn.disabled = true; btn.classList.add('busy');
+    var lbl0 = btn.getAttribute('data-lbl') || 'شوف حالة طلبي'; btn.setAttribute('data-lbl', lbl0);
+    btn.innerHTML = '<span class="spin" aria-hidden="true"></span><span>' + lbl0 + '</span>';
+    var m = document.getElementById('msg'); m.className = ''; m.textContent = '';
+    document.getElementById('result').classList.add('hidden');
+    google.script.run.withSuccessHandler(function (r) {
+      btn.disabled = false; btn.classList.remove('busy'); btn.textContent = btn.getAttribute('data-lbl') || 'شوف حالة طلبي';
+      m.className = ''; m.textContent = '';
+      if (r.ok) { var res = document.getElementById('result'); res.innerHTML = r.orders.map(function(o){ return '<div class="ord">' + statusView(o) + '</div>'; }).join('<hr style="border:none;border-top:1px solid #d8c99f;margin:18px 0">'); res.classList.remove('hidden'); var _onlyRq = r.orders.length > 0 && r.orders.every(function (o) { return String(o.platform || '').indexOf('المشروع البحثي') === 0; }); var _el = document.getElementById('editLink'); if (_el) _el.style.display = _onlyRq ? 'none' : ''; var sb0 = document.getElementById('reviewStarsBtns'); if (sb0) { [].slice.call(sb0.querySelectorAll('button[data-v]')).forEach(function (b0) { b0.className = 'on'; }); } }
+      else { m.className = 'msg err'; m.textContent = r.error; }
+    }).withFailureHandler(function () { btn.disabled = false; btn.classList.remove('busy'); btn.textContent = btn.getAttribute('data-lbl') || 'شوف حالة طلبي'; m.className = 'msg err'; m.textContent = 'حصلت مشكلة، حاول تاني بعد شوية.'; })
+    .portalListByEmail(document.getElementById('email').value, document.getElementById('phone').value);
+  });
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    var tr = t.getAttribute('data-addinfo');
+    if (!tr) return;
+    var ta = document.getElementById('aiText_' + tr);
+    var inp = document.getElementById('aiImgs_' + tr);
+    var msg = document.getElementById('aiMsg_' + tr);
+    var txt = ta ? String(ta.value || '').trim() : '';
+    var files = inp ? Array.prototype.slice.call(inp.files || []).slice(0, 5) : [];
+    if (!txt && !files.length) { if (msg) msg.textContent = 'اكتب الكلام أو اختار صورة الأول.'; return; }
+    t.disabled = true;
+    if (msg) msg.textContent = 'بنبعت...';
+    var imgs = [];
+    var pending = files.length;
+    var finish = function () {
+      google.script.run.withSuccessHandler(function (r) {
+        t.disabled = false;
+        if (r && r.ok) { if (msg) msg.textContent = 'تم ✓ وصلتني معلوماتك وهشوفها.'; if (ta) ta.value = ''; if (inp) inp.value = ''; }
+        else if (msg) msg.textContent = (r && r.error) || 'حصلت مشكلة، حاول تاني.';
+      }).withFailureHandler(function () { t.disabled = false; if (msg) msg.textContent = 'حصلت مشكلة، حاول تاني.'; })
+        .portalAddInfo(document.getElementById('email').value, document.getElementById('phone').value, tr, txt, imgs);
+    };
+    if (!pending) return finish();
+    files.forEach(function (f) {
+      if (f.size > 5 * 1024 * 1024) { pending--; if (pending === 0) finish(); return; }
+      var fr = new FileReader();
+      fr.onload = function () { imgs.push({ name: f.name, mime: f.type || 'image/jpeg', data: String(fr.result || '').split(',')[1] || '' }); pending--; if (pending === 0) finish(); };
+      fr.onerror = function () { pending--; if (pending === 0) finish(); };
+      fr.readAsDataURL(f);
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    var tr = t.getAttribute('data-cancel');
+    if (!tr) return;
+    if (!confirm('متأكد إنك عايز تلغي الطلب؟ مفيش رجوع بعد كده.')) return;
+    t.disabled = true;
+    var em = document.getElementById('email'), ph = document.getElementById('phone');
+    google.script.run.withSuccessHandler(function (r) {
+      if (r && r.ok) { var sb = document.getElementById('go'); if (sb) sb.click(); }
+      else { alert(r && r.error ? r.error : 'حصلت مشكلة، حاول تاني.'); t.disabled = false; }
+    }).withFailureHandler(function () { alert('حصلت مشكلة، حاول تاني.'); t.disabled = false; })
+      .portalCancel(em ? em.value : '', ph ? ph.value : '', tr);
+  });
+
+  // جاي من زرار «متابعة الطلب»؟ الإيميل والرقم متعبّيين والبحث بيبدأ لوحده
+  if (!document.getElementById('email').value || !document.getElementById('phone').value) {
+    try {
+      var _ls = JSON.parse(localStorage.getItem('ae_last') || 'null');
+      if (_ls) {
+        if (_ls.e && !document.getElementById('email').value) document.getElementById('email').value = _ls.e;
+        if (_ls.p && !document.getElementById('phone').value) document.getElementById('phone').value = _ls.p;
+      }
+    } catch (e) {}
+  }
+  if (document.body.getAttribute('data-auto') === 'true' || (document.getElementById('email').value && document.getElementById('phone').value)) {
+    try { document.getElementById('go').click(); } catch (e) {}
+  }
+
+  document.getElementById('result').addEventListener('click', function (ev) {
+    var sb = document.getElementById('reviewStarsBtns');
+    var t2 = (ev.target && ev.target.closest) ? ev.target.closest('button[data-v]') : null;
+    if (t2 && sb) {
+      var v2 = t2.getAttribute('data-v');
+      document.getElementById('reviewStars').value = v2;
+      [].slice.call(sb.querySelectorAll('button[data-v]')).forEach(function (b2) { b2.className = (Number(b2.getAttribute('data-v')) <= Number(v2)) ? 'on' : ''; });
+      var pk = document.getElementById('reviewPick');
+      if (pk) pk.textContent = v2 + ' من 5';
+      return;
+    }
+    if (!ev.target || ev.target.id !== 'sendReview') return;
+    var btn=ev.target, msg=document.getElementById('reviewMsg'); btn.disabled=true;
+    google.script.run.withSuccessHandler(function(r){btn.disabled=false;msg.textContent=r.ok?'شكرًا ليك، وصلنا تقييمك.':r.error; if(r.ok) btn.remove();}).withFailureHandler(function(){btn.disabled=false;msg.textContent='مش قادر أبعت التقييم دلوقتي.';})
+      .submitReview(document.getElementById('email').value,btn.getAttribute('data-track')||'',document.getElementById('reviewStars').value,document.getElementById('reviewComment').value);
+  });
+
+</script>
+<script>
+/* prefillPortal: تعبئة الإيميل والرقم من لينك شاشة النجاح */
+(function () {
+  try {
+    var q = (location.search || '').replace(/^\?/, '').split('&');
+    var em = '', ph = '';
+    for (var i = 0; i < q.length; i++) {
+      var kv = q[i].split('=');
+      if (kv[0] === 'email') em = decodeURIComponent(kv[1] || '');
+      if (kv[0] === 'phone') ph = decodeURIComponent(kv[1] || '');
+    }
+    if (!em || !ph) return;
+    var e1 = document.getElementById('email'), p1 = document.getElementById('phone');
+    if (e1) e1.value = em;
+    if (p1) p1.value = ph;
+    var bs = [].slice.call(document.querySelectorAll('button'));
+    for (var j = 0; j < bs.length; j++) {
+      if ((bs[j].innerText || '').indexOf('شوف حالة طلبي') > -1) { bs[j].click(); return; }
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
+
+
+
