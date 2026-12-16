@@ -499,7 +499,7 @@
       { v: 'QUREO (برمجة) — تانية ثانوي', t: 'QUREO', d: 'برمجة: الدروس والتدريبات على المنصة', p: 70, pn: '70 جنيه' },
       { v: 'SPX (ثقافة مالية) — تانية ثانوي', t: 'SPX', d: 'ثقافة مالية: الدروس والتدريبات على المنصة', p: 70, pn: '70 جنيه' },
       { v: 'الاتنين (QUREO و SPX) — تانية ثانوي', t: 'الاتنين مع بعض', d: 'المنصتان في طلب واحد', p: 100, pb: 140, pn: '100 جنيه بدل 140' },
-      { g: 'المشروع البحثي — كل المسارات', v: 'المشروع البحثي — تانية ثانوي', t: 'مشروع بحث', d: 'البحث كامل لكل مادة تختارها من أي مسار. بتختار شكل كل مادة لوحدها: الملف 30 جنيه، والطباعة 20 جنيه لكل 15 صفحة (بتتضرب في عدد النسخ) — مثال: 15 صفحة مطبوعة = 50 جنيه. وبمشي معاك في الجلسات الست كلها: مسودة قبل كل جلسة وتحديث بعدها، لحد العرض التقديمي والتسليم، وأنا بجهّز معاك العرض التقديمي خطوة بخطوة. وقبل كل جلسة هبعتلك هنعمل إيه وأي جديد من الوزارة.', p: 30, pp: 50, rq: 'mix', pay: 'نص المبلغ قبل التنفيذ، والنص التاني عند التسليم. التسليم: أول مسودة للبحث في مدة أقصاها 48 ساعة — ولو خلصت قبل كده بنسلّمها على طول. بنستخدم الوقت ده في تجميع الإجابات بمصادرها من كتب الوزارة، وهي مرجعنا الأساسي. التسليم النهائي بعد الجلسة السادسة. الطباعة خلال 24 ساعة بعد تأكيد الدفع.' }
+      { g: 'المشروع البحثي — كل المسارات', v: 'المشروع البحثي — تانية ثانوي', t: 'مشروع بحث', d: 'البحث كامل لكل مادة تختارها من أي مسار. بتختار شكل كل مادة لوحدها: الملف 30 جنيه + الطباعة 20 جنيه لكل 15 صفحة (بتتضرب في عدد النسخ) = 50 جنيه لـ15 صفحة. وبمشي معاك في الجلسات الست كلها: مسودة قبل كل جلسة وتحديث بعدها، لحد العرض التقديمي والتسليم، وأنا بجهّز معاك العرض التقديمي خطوة بخطوة. وقبل كل جلسة هبعتلك هنعمل إيه وأي جديد من الوزارة.', p: 30, pp: 50, rq: 'mix', pay: 'نص المبلغ قبل التنفيذ، والنص التاني عند التسليم. التسليم: أول مسودة للبحث في مدة أقصاها 48 ساعة — ولو خلصت قبل كده بنسلّمها على طول. بنستخدم الوقت ده في تجميع الإجابات بمصادرها من كتب الوزارة، وهي مرجعنا الأساسي. التسليم النهائي بعد الجلسة السادسة. الطباعة خلال 24 ساعة بعد تأكيد الدفع.' }
     ]
   };
 
@@ -756,7 +756,7 @@
     var p = itemAt(cart.plat);
     if (p) out.push({ label: p.t, detail: p.d, price: Number(p.p) || 0, kind: 'platform' });
     var r = rqItem();
-    if (r) out.push({ label: rqLabel(), detail: (rqPicked.length ? ('المواد: ' + rqPicked.join('، ')) : 'اختار المواد تحت') + (rqAnyPrint() ? (' · عدد النسخ: ' + rqCopiesNow()) : ''), price: (rqPicked.length ? rqPrice() : (Number(r.p) || 0)), kind: 'research' });
+    if (r) out.push({ label: rqLabel(), detail: (rqPicked.length ? ('المواد: ' + rqPicked.join('، ')) : 'اختار المواد تحت') + (rqAnyPrint() ? (' · عدد النسخ: ' + rqCopiesNow()) : ''), price: (rqPicked.length ? rqPrice() : 0), kind: 'research' });
     return out;
   }
   function totalOf() { var t = 0; chosen().forEach(function (x) { t += x.price; }); return t; }
@@ -1292,7 +1292,7 @@
           pi.setAttribute('aria-label', 'عدد الصفحات المطبوعة لمادة ' + n);
           pi.style.cssText = 'width:74px;padding:6px 8px;border-radius:8px;border:1px solid var(--line-soft);background:var(--card2);color:var(--text);font-family:inherit;font-size:12.5px';
           pi.addEventListener('change', function () { rqSetPages(n, this.value); });
-          pi.addEventListener('input', function () { rqPages[n] = this.value; try { var _lbl = row.lastChild; if (_lbl && String(_lbl.className || '').indexOf('sub') > -1) { _lbl.textContent = (20 + rqPrintCost(n)) + ' جنيه'; } } catch (eLb0) {} upd(); });
+          pi.addEventListener('input', function () { rqPages[n] = this.value; try { var _lbl = row.lastChild; if (_lbl && String(_lbl.className || '').indexOf('sub') > -1) { _lbl.textContent = (30 + rqPrintCost(n)) + ' جنيه'; } } catch (eLb0) {} upd(); });
           row.appendChild(pi);
           var pl = document.createElement('span');
           pl.className = 'sub';
