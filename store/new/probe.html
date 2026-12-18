@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فحص الأسعار — سكينة ستوديو</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#0e1a2f;color:#e8eef8;margin:0;padding:24px}
+ h1{font-size:18px;color:#f0dba5;margin:0 0 12px}
+ #st{font-size:14px;margin:0 0 14px;color:#9fb3d1}
+ pre{background:#0a1424;border:1px solid #1d2f4d;border-radius:10px;padding:14px;font-size:13px;white-space:pre-wrap;word-break:break-word;direction:ltr;text-align:left}
+ .ok{color:#8ee6a8}.bad{color:#ff9a9a}
+</style>
+</head>
+<body>
+<h1>فحص قراءة الأسعار من السكريبت</h1>
+<div id="st">بيتصل…</div>
+<pre id="out">—</pre>
+<script>
+(function(){
+  var EXEC = 'https://script.google.com/macros/s/AKfycbzNfsAwJZUgxudIx5W9dxwgcU85nCqLM6z-ZcY9lXIiQkXsMwCVHkSDVC_HN1KnlmGq/exec';
+  var TIMEOUT_MS = 20000;
+  var seq = 0, pending = {};
+  var frameName = 'gsBridge';
+  function ensureFrame(){
+    var f = document.getElementById(frameName);
+    if (f) return f;
+    f = document.createElement('iframe');
+    f.name = frameName; f.id = frameName;
+    f.style.cssText = 'position:absolute;width:0;height:0;border:0;left:-9999px';
+    document.body.appendChild(f);
+    return f;
+  }
+  window.addEventListener('message', function(ev){
+    var d = ev.data;
+    if (typeof d === 'string') { try { d = JSON.parse(d); } catch(e){ return; } }
+    if (!d || !d.__gs) return;
+    var p = pending[d.__gs];
+    if (!p) return;
+    clearTimeout(p.timer); delete pending[d.__gs];
+    p.done(d);
+  });
+  function post(fn, args, done){
+    var rid = 'p' + (++seq) + '_' + Math.random().toString(36).slice(2);
+    ensureFrame();
+    var timer = setTimeout(function(){
+      if (!pending[rid]) return;
+      delete pending[rid];
+      done({ ok:false, error:'timeout' });
+    }, TIMEOUT_MS);
+    pending[rid] = { done: done, timer: timer };
+    var f = document.createElement('form');
+    f.method = 'POST'; f.action = EXEC; f.target = frameName; f.style.display = 'none';
+    function add(n,v){ var i=document.createElement('input'); i.type='hidden'; i.name=n; i.value=v; f.appendChild(i); }
+    add('fn', fn); add('args', JSON.stringify(args || [])); add('rid', rid);
+    document.body.appendChild(f);
+    f.submit();
+    setTimeout(function(){ try{ f.parentNode.removeChild(f); }catch(e){} }, 0);
+  }
+  var st = document.getElementById('st'), out = document.getElementById('out');
+  var t0 = Date.now();
+  post('getPriceTable', [], function(res){
+    var ms = Date.now() - t0;
+    if (!res || !res.ok) {
+      st.className = 'bad';
+      st.textContent = 'فشل: ' + ((res && res.error) || 'رد غير مفهوم') + ' · ' + ms + ' مللي';
+      out.textContent = JSON.stringify(res, null, 1);
+      return;
+    }
+    var r = res.result || {};
+    st.className = 'ok';
+    st.textContent = 'تمام · الرد في ' + ms + ' مللي · ok=' + r.ok;
+    out.textContent = JSON.stringify(r, null, 1);
+  });
+})();
+</script>
+</body>
+</html>
