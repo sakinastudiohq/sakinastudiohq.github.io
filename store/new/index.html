@@ -254,19 +254,41 @@
     var p = pendingReqs[d.__gs];
     if (!p) return;
     clearTimeout(p.timer); delete pendingReqs[d.__gs];
+    try { if (p.frame && p.frame.parentNode) p.frame.parentNode.removeChild(p.frame); } catch (e0) {}
     p.done(d);
   });
+  var _q = [], _busy = false;
   function post(fn, args, done) {
+    _q.push({ fn: fn, args: args, done: done });
+    pump();
+  }
+  function pump() {
+    if (_busy) return;
+    var job = _q.shift();
+    if (!job) return;
+    _busy = true;
+    send(job.fn, job.args, function (res) {
+      _busy = false;
+      job.done(res);
+      pump();
+    });
+  }
+  function send(fn, args, done) {
     var rid = 'p' + (++seq) + '_' + Math.random().toString(36).slice(2);
-    ensureBridgeFrame();
+    var tgt = BRIDGE_FRAME_ + '_' + rid;
+    var fr = document.createElement('iframe');
+    fr.name = tgt; fr.id = BRIDGE_FRAME_ + '_' + rid;
+    fr.style.cssText = 'position:absolute;width:0;height:0;border:0;left:-9999px;top:0';
+    document.body.appendChild(fr);
     var timer = setTimeout(function () {
       if (!pendingReqs[rid]) return;
       delete pendingReqs[rid];
+      try { if (fr.parentNode) fr.parentNode.removeChild(fr); } catch (e0) {}
       done({ ok: false, error: 'timeout' });
-    }, 20000);
-    pendingReqs[rid] = { done: done, timer: timer };
+    }, 15000);
+    pendingReqs[rid] = { done: done, timer: timer, frame: fr };
     var f = document.createElement('form');
-    f.method = 'POST'; f.action = EXEC_URL_; f.target = BRIDGE_FRAME_; f.style.display = 'none';
+    f.method = 'POST'; f.action = EXEC_URL_; f.target = tgt; f.style.display = 'none';
     function add(n, v) { var el = document.createElement('input'); el.type = 'hidden'; el.name = n; el.value = v; f.appendChild(el); }
     add('fn', fn); add('args', JSON.stringify(args || [])); add('rid', rid);
     document.body.appendChild(f);
