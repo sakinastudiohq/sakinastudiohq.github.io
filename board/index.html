@@ -7,44 +7,45 @@
 <title>لوحة الشركة — سكينة ستوديو</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   /* ===== الباليت =====
      كل لون في الملف هنا وبس. تبديل الباليت = تعديل البلوك ده.
      الباليت الحالي مؤقت (مأخوذ من الموك أب القديم) ومستني باليت فريق التصميم. */
   :root{
-    --bg:#0b1526;
-    --card:#111f36;
-    --card2:#0f1c31;
-    --panel:#16253f;
-    --line:#1e3352;
-    --gold:#d8b45a;
-    --gold-soft:#f0dba5;
-    --text:#e8eef8;
-    --muted:#8fa3c0;
-    --logo-from:#f0dba5;
-    --logo-to:#a8843f;
-    --logo-ink:#0b1526;
-    --overlay:rgba(4,9,18,.72);
+    --bg:#F4F0E8;
+    --card:#FFFFFF;
+    --card2:#FBFAF6;
+    --panel:#FFFFFF;
+    --line:#C8B49A;
+    --accent:#1F3D33;
+    --accent-soft:#E7EDEA;
+    --text:#14110E;
+    --muted:#8A8378;
+    --logo-bg:#14110E;
+    --logo-ink:#F4F0E8;
+    --overlay:rgba(20,17,14,.42);
 
-    --st-on:#2fa36b;      --st-on-bg:rgba(47,163,107,.14);   --st-on-line:rgba(47,163,107,.42);
-    --st-wait:#d0a03a;    --st-wait-bg:rgba(208,160,58,.16);  --st-wait-line:rgba(208,160,58,.45);
-    --st-off:#a1442f;     --st-off-bg:rgba(161,68,47,.18);    --st-off-line:rgba(161,68,47,.45);
+    --st-on:#1F3D33;      --st-on-bg:#E7EDEA;  --st-on-line:#C3D2CB;
+    --st-wait:#9A8259;    --st-wait-bg:#F1EADD; --st-wait-line:#DCCFB6;
+    --st-off:#8A8378;     --st-off-bg:#EFECE5;  --st-off-line:#DAD4C8;
 
-    --radius:16px;
-    --radius-sm:12px;
+    --radius:4px;
+    --radius-sm:3px;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.num{font-family:'Amiri',Georgia,'Times New Roman',serif}
+  body{margin:0;background-image:none;background:var(--bg);color:var(--text);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
   button{font-family:inherit}
   .wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
   header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
   .brand{display:flex;align-items:center;gap:12px;margin-inline-start:auto}
-  .logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,var(--logo-from),var(--logo-to));color:var(--logo-ink);display:grid;place-items:center;font-weight:800;font-size:20px}
+  .logo{width:46px;height:46px;background:var(--logo-bg);color:var(--logo-ink);display:grid;place-items:center;font-family:'Amiri',Georgia,serif;font-weight:700;font-size:24px;border-radius:0}
   .brand h1{margin:0;font-size:19px;line-height:1.2}
   .brand span{color:var(--muted);font-size:13px}
   .headline{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;margin-inline-start:auto}
-  .headline .num{font-size:32px;font-weight:800;color:var(--gold);line-height:1}
+  .headline .num{font-size:32px;font-weight:800;color:var(--accent);line-height:1}
   .headline .lbl{font-size:13px;color:var(--muted)}
   .headline .note{font-size:11px;color:var(--muted);opacity:.85}
   .date{font-size:12px;color:var(--muted);text-align:center;min-width:96px}
@@ -58,7 +59,7 @@
   .side{display:grid;gap:14px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
   .card h2{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
-  .card h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--gold)}
+  .card h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--accent)}
   .side .card h2::before{background:var(--st-wait)}
 
   .dept{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
@@ -73,25 +74,25 @@
   .people{margin-top:10px;display:grid;gap:8px}
   .person{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:1px solid transparent;border-radius:var(--radius-sm);padding:7px 8px;text-align:start;color:var(--text);cursor:pointer;transition:background .15s,border-color .15s}
   .person:hover,.person:focus-visible{background:var(--card2);border-color:var(--line);outline:none}
-  .av{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-soft);display:grid;place-items:center;font-weight:700;font-size:14px;flex:0 0 auto;position:relative}
+  .av{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);color:var(--text);display:grid;place-items:center;font-weight:700;font-size:14px;flex:0 0 auto;position:relative}
   .av i{position:absolute;inset-inline-start:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;border:2px solid var(--card)}
   .person .n{font-size:13.5px}
   .person .r{font-size:11.5px;color:var(--muted)}
   .dot-on{background:var(--st-on)} .dot-wait{background:var(--st-wait)} .dot-off{background:var(--st-off)}
   .work{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:5px}
   .work li{font-size:12px;color:var(--muted);display:flex;gap:6px}
-  .work li::before{content:"•";color:var(--gold)}
+  .work li::before{content:"•";color:var(--accent)}
 
   .item{padding:10px 0;border-bottom:1px dashed var(--line)}
   .item:last-child{border-bottom:0;padding-bottom:0}
   .item .t{font-size:13px;line-height:1.45}
-  .item .m{font-size:11.5px;color:var(--gold);margin-top:3px}
+  .item .m{font-size:11.5px;color:var(--accent);margin-top:3px}
   .item .x{font-size:11.5px;color:var(--muted);margin-top:2px}
 
   .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
   @media (max-width:680px){.summary{grid-template-columns:repeat(2,1fr)}}
   .stat{background:var(--card2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px}
-  .stat .v{font-size:22px;font-weight:800;color:var(--gold)}
+  .stat .v{font-size:22px;font-weight:800;color:var(--accent)}
   .stat .l{font-size:11.5px;color:var(--muted);margin-top:2px}
 
   .clients{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
@@ -128,11 +129,12 @@
   .row li .m{color:var(--muted);font-size:11px}
   .talk{margin-top:14px;border:1px dashed var(--line);border-radius:var(--radius-sm);padding:12px}
   .talk .k{font-size:11px;color:var(--muted);margin-bottom:8px}
-  .talk .fake{display:flex;gap:8px;opacity:.55}
-  .talk input{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--muted);font-family:inherit;font-size:13px}
-  .talk button{background:var(--gold);color:var(--logo-ink);border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:not-allowed}
+  .talk .fake{display:flex;gap:8px}
+  .talk input{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:10px 12px;color:var(--text);font-family:inherit;font-size:13px}
+  .talk button{background:var(--accent);color:var(--logo-ink);border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:not-allowed}
   .talk .hint{font-size:10.5px;color:var(--muted);margin-top:8px}
 </style>
+<meta name="theme-color" content="#F4F0E8">
 </head>
 <body>
 <div class="wrap">
@@ -276,15 +278,28 @@ function openPanel(id){
     <div class="talk">
       <div class="k">كلّمه</div>
       <div class="fake">
-        <input type="text" placeholder="اكتب رسالة…" disabled>
-        <button type="button" disabled>ابعت</button>
+        <input type="text" id="talkMsg" placeholder="اكتب أمرك…">
+        <button type="button" id="talkBtn">افتح الشات</button>
       </div>
-      <div class="hint">مكان محجوز — هيتوصّل في المرحلة التانية.</div>
+      <div class="hint">هيتحط أمر جاهز في الكليبورد باسم الموظف ودوره، وتفتح شات إنستنت تكتب فيه الأمر.</div>
+      <div class="sent" id="talkSent">الرسالة اتنسخت ✓ — الصقها في الشات</div>
     </div>`;
   const sheet = document.getElementById('sheet');
   sheet.classList.add('open');
   sheet.setAttribute('aria-hidden','false');
   document.getElementById('closePanel').addEventListener('click', closePanel);
+  const tb = document.getElementById('talkBtn');
+  if (tb) tb.addEventListener('click', async () => {
+    const typed = (document.getElementById('talkMsg').value || '').trim();
+    const msg = 'يا ' + (m.name||'') + ' (' + (m.role||'') + ' — ' + (m.dept||'') + '): ' + (typed || '…');
+    try { await navigator.clipboard.writeText(msg); } catch(e) {
+      const ta = document.createElement('textarea'); ta.value = msg; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch(_) {}
+      ta.remove();
+    }
+    document.getElementById('talkSent').style.display = 'block';
+    window.open('https://app.instinct.com/', '_blank', 'noopener');
+  });
   if (history.replaceState) history.replaceState(null,'','#' + id);
 }
 
