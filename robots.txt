@@ -3,5 +3,6 @@ Allow: /
 Disallow: /admin/
 Disallow: /platform/
 Disallow: /store/
+Disallow: /board/
 
 Sitemap: https://sakinastudiohq.github.io/sitemap.xml
