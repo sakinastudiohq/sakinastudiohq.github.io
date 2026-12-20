@@ -10,49 +10,45 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   /* ===== الباليت =====
-     كل الألوان هنا وبس. تبديل الباليت = تعديل السطور دي.
-     الباليت الحالي مؤقت (مأخوذ من الموك أب القديم) — أحمد رفضه،
-     ومستنيين باليت فريق التصميم. مفيش أي لون متكتوب برّه البلوك ده. */
+     كل لون في الملف هنا وبس. تبديل الباليت = تعديل البلوك ده.
+     الباليت الحالي مؤقت (مأخوذ من الموك أب القديم) ومستني باليت فريق التصميم. */
   :root{
     --bg:#0b1526;
     --card:#111f36;
     --card2:#0f1c31;
+    --panel:#16253f;
     --line:#1e3352;
     --gold:#d8b45a;
     --gold-soft:#f0dba5;
     --text:#e8eef8;
     --muted:#8fa3c0;
-
-    --logo-from:#f0dba5;      /* تدرّج اللوجو */
+    --logo-from:#f0dba5;
     --logo-to:#a8843f;
     --logo-ink:#0b1526;
+    --overlay:rgba(4,9,18,.72);
 
-    --ok:#2fa36b;
-    --ok-bg:rgba(47,163,107,.14);
-    --ok-line:rgba(47,163,107,.4);
-    --off:#a1442f;
-    --off-bg:rgba(161,68,47,.18);
-    --off-line:rgba(161,68,47,.45);
-    --warn:#c8862a;
+    --st-on:#2fa36b;      --st-on-bg:rgba(47,163,107,.14);   --st-on-line:rgba(47,163,107,.42);
+    --st-wait:#d0a03a;    --st-wait-bg:rgba(208,160,58,.16);  --st-wait-line:rgba(208,160,58,.45);
+    --st-off:#a1442f;     --st-off-bg:rgba(161,68,47,.18);    --st-off-line:rgba(161,68,47,.45);
 
     --radius:16px;
     --radius-sm:12px;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
   .wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
-  header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+  header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
   .brand{display:flex;align-items:center;gap:12px;margin-inline-start:auto}
   .logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,var(--logo-from),var(--logo-to));color:var(--logo-ink);display:grid;place-items:center;font-weight:800;font-size:20px}
   .brand h1{margin:0;font-size:19px;line-height:1.2}
   .brand span{color:var(--muted);font-size:13px}
-  .headline{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-inline-start:auto}
-  .headline .num{font-size:34px;font-weight:800;color:var(--gold);line-height:1}
+  .headline{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;margin-inline-start:auto}
+  .headline .num{font-size:32px;font-weight:800;color:var(--gold);line-height:1}
   .headline .lbl{font-size:13px;color:var(--muted)}
   .headline .note{font-size:11px;color:var(--muted);opacity:.85}
-  .date{font-size:13px;color:var(--muted);text-align:center;min-width:96px}
-  .date b{display:block;color:var(--text);font-size:15px}
+  .date{font-size:12px;color:var(--muted);text-align:center;min-width:96px}
+  .date b{display:block;color:var(--text);font-size:14px}
 
   .main{display:grid;grid-template-columns:320px 1fr;gap:14px;margin-top:14px;align-items:start}
   .depts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -60,27 +56,31 @@
   @media (max-width:680px){.depts{grid-template-columns:1fr}}
 
   .side{display:grid;gap:14px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
   .card h2{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
   .card h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--gold)}
-  .side .card h2::before{background:var(--warn)}
+  .side .card h2::before{background:var(--st-wait)}
 
-  .dept{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .dept{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
   .dept .head{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .dept h3{margin:0;font-size:16px}
-  .pill{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
-  .pill.on{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-line)}
-  .pill.off{background:var(--off-bg);color:var(--off);border-color:var(--off-line)}
   .count{font-size:11px;color:var(--muted);margin-top:4px}
+  .pill{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+  .pill.on{background:var(--st-on-bg);color:var(--st-on);border-color:var(--st-on-line)}
+  .pill.wait{background:var(--st-wait-bg);color:var(--st-wait);border-color:var(--st-wait-line)}
+  .pill.off{background:var(--st-off-bg);color:var(--st-off);border-color:var(--st-off-line)}
+
   .people{margin-top:10px;display:grid;gap:8px}
-  .person{display:flex;align-items:center;gap:10px}
-  .av{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-soft);display:grid;place-items:center;font-weight:700;font-size:14px;flex:0 0 auto}
+  .person{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:1px solid transparent;border-radius:var(--radius-sm);padding:7px 8px;text-align:start;color:var(--text);cursor:pointer;transition:background .15s,border-color .15s}
+  .person:hover,.person:focus-visible{background:var(--card2);border-color:var(--line);outline:none}
+  .av{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-soft);display:grid;place-items:center;font-weight:700;font-size:14px;flex:0 0 auto;position:relative}
+  .av i{position:absolute;inset-inline-start:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;border:2px solid var(--card)}
   .person .n{font-size:13.5px}
   .person .r{font-size:11.5px;color:var(--muted)}
+  .dot-on{background:var(--st-on)} .dot-wait{background:var(--st-wait)} .dot-off{background:var(--st-off)}
   .work{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:5px}
   .work li{font-size:12px;color:var(--muted);display:flex;gap:6px}
   .work li::before{content:"•";color:var(--gold)}
-  .target{font-size:11.5px;color:var(--muted);margin-top:8px;border-top:1px dashed var(--line);padding-top:7px}
 
   .item{padding:10px 0;border-bottom:1px dashed var(--line)}
   .item:last-child{border-bottom:0;padding-bottom:0}
@@ -90,23 +90,48 @@
 
   .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
   @media (max-width:680px){.summary{grid-template-columns:repeat(2,1fr)}}
-  .stat{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px}
+  .stat{background:var(--card2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px}
   .stat .v{font-size:22px;font-weight:800;color:var(--gold)}
   .stat .l{font-size:11.5px;color:var(--muted);margin-top:2px}
 
-  .clients{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+  .clients{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
   @media (max-width:1000px){.clients{grid-template-columns:1fr 1fr}}
   @media (max-width:560px){.clients{grid-template-columns:1fr}}
-  .client{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:center}
+  .client{background:var(--card2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;text-align:center}
   .client .n{font-size:14px;font-weight:600}
   .client .p{font-size:11.5px;color:var(--muted);margin:4px 0 8px}
-  .tag{display:inline-block;font-size:11px;padding:3px 10px;border-radius:999px;background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-line)}
+  .tag{display:inline-block;font-size:11px;padding:3px 10px;border-radius:999px;background:var(--st-on-bg);color:var(--st-on);border:1px solid var(--st-on-line)}
 
-  .missing{margin-top:14px}
   .missing ul{margin:6px 0 0;padding-inline-start:18px;display:grid;gap:6px}
   .missing li{font-size:12.5px;color:var(--muted)}
   footer{margin-top:18px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .loading{color:var(--muted);font-size:13px;padding:20px}
+
+  /* ===== بانل الموظف ===== */
+  .sheet{position:fixed;inset:0;display:none;z-index:50}
+  .sheet.open{display:block}
+  .sheet .veil{position:absolute;inset:0;background:var(--overlay);border:0;padding:0;cursor:pointer;width:100%}
+  .sheet .panel{position:absolute;inset-inline-start:0;top:0;bottom:0;width:min(460px,100%);background:var(--panel);border-inline-end:1px solid var(--line);padding:18px;overflow-y:auto;transform:translateX(-100%);transition:transform .22s ease}
+  .sheet.open .panel{transform:none}
+  @media (max-width:560px){.sheet .panel{inset-inline-start:0;width:100%;top:auto;height:88%;border-radius:18px 18px 0 0;border-inline-end:0;border-top:1px solid var(--line);transform:translateY(100%)}}
+  .panel .close{position:absolute;inset-inline-end:14px;top:12px;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:10px;width:34px;height:34px;font-size:16px;cursor:pointer}
+  .panel .who{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .panel .who .av{width:52px;height:52px;font-size:19px}
+  .panel .who h2{margin:0;font-size:18px}
+  .panel .who .sub{font-size:12px;color:var(--muted);margin-top:3px}
+  .panel .rows{display:grid;gap:10px;margin-top:6px}
+  .row{background:var(--card2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px}
+  .row .k{font-size:11px;color:var(--muted)}
+  .row .v{font-size:13.5px;margin-top:3px;line-height:1.5}
+  .row ul{margin:4px 0 0;padding-inline-start:16px;display:grid;gap:4px}
+  .row li{font-size:12.5px}
+  .row li .m{color:var(--muted);font-size:11px}
+  .talk{margin-top:14px;border:1px dashed var(--line);border-radius:var(--radius-sm);padding:12px}
+  .talk .k{font-size:11px;color:var(--muted);margin-bottom:8px}
+  .talk .fake{display:flex;gap:8px;opacity:.55}
+  .talk input{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--muted);font-family:inherit;font-size:13px}
+  .talk button{background:var(--gold);color:var(--logo-ink);border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:not-allowed}
+  .talk .hint{font-size:10.5px;color:var(--muted);margin-top:8px}
 </style>
 </head>
 <body>
@@ -137,18 +162,30 @@
   </footer>
 </div>
 
+<div class="sheet" id="sheet" aria-hidden="true">
+  <button class="veil" id="veil" aria-label="إغلاق"></button>
+  <div class="panel" id="panel" role="dialog" aria-modal="true"></div>
+</div>
+
 <script>
 const NA = '—';
+const byId = {};
+let DATA = null;
+
 function val(v){ return (v === null || v === undefined || v === '') ? NA : v; }
-function peopleLabel(n){ return n === 0 ? 'مفيش موظفين' : (n === 1 ? 'موظف واحد' : n + ' موظفين'); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function peopleLabel(n){ return n === 0 ? 'مفيش موظفين' : (n === 1 ? 'موظف واحد' : n + ' موظفين'); }
+function statusClass(s){ return s === 'شغال' ? 'on' : (s === 'مستني موافقة' ? 'wait' : 'off'); }
+function dotClass(s){ return s === 'شغال' ? 'dot-on' : (s === 'مستني موافقة' ? 'dot-wait' : 'dot-off'); }
 
 fetch('data.json?t=' + Date.now(), {cache:'no-store'})
   .then(r => r.json())
-  .then(render)
-  .catch(e => { document.getElementById('app').innerHTML = '<div class="card">مش قادر أحمّل البيانات (data.json).</div>'; });
+  .then(d => { DATA = d; render(d); })
+  .catch(() => { document.getElementById('app').innerHTML = '<div class="card">مش قادر أحمّل البيانات (data.json).</div>'; });
 
 function render(d){
+  (d.departments||[]).forEach(dep => (dep.members||[]).forEach(m => { byId[m.id] = m; }));
+
   document.getElementById('dateLabel').textContent = val(d.date_label);
   document.getElementById('genAt').textContent = d.generated_at ? ('تحديث ' + d.generated_at) : '';
   document.getElementById('footGen').textContent = d.generated_at ? ('آخر تحديث ' + d.generated_at) : '';
@@ -175,14 +212,16 @@ function render(d){
     <div class="dept">
       <div class="head">
         <h3>${esc(x.name)}</h3>
-        <span class="pill ${x.status === 'شغال' ? 'on' : 'off'}">${esc(x.status)}</span>
+        <span class="pill ${statusClass(x.status)}">${esc(x.status)}</span>
       </div>
-      <div class="count">${peopleLabel(x.people ? x.people.length : 0)}</div>
+      <div class="count">${peopleLabel((x.members||[]).length)}</div>
       <div class="people">
-        ${(x.people||[]).map(p => `<div class="person"><div class="av">${esc(p.letter||NA)}</div><div><div class="n">${esc(p.name)}</div><div class="r">${esc(p.role||'')}</div></div></div>`).join('')}
+        ${(x.members||[]).map(m => `
+          <button class="person" data-id="${esc(m.id)}">
+            <span class="av">${esc((m.name||'—').trim().charAt(0))}<i class="${dotClass(m.status)}"></i></span>
+            <span><span class="n">${esc(m.name)}</span><br><span class="r">${esc(m.role||'')}</span></span>
+          </button>`).join('')}
       </div>
-      <ul class="work">${(x.work||[]).map(w => `<li>${esc(w)}</li>`).join('')}</ul>
-      <div class="target">التارجت: ${val(x.target)}</div>
     </div>`).join('');
 
   const stats = (d.summary||[]).map(s => `<div class="stat"><div class="v">${val(s.value)}</div><div class="l">${esc(s.label)}</div></div>`).join('');
@@ -202,15 +241,61 @@ function render(d){
       ${side}
       <div class="depts">${depts}</div>
     </div>
-    <div class="card missing" style="margin-top:14px">
-      <h2>العملاء</h2>
-      <div class="clients" style="margin-top:4px">${clients}</div>
-    </div>
-    <div class="card missing">
-      <h2>ناقص عندي</h2>
-      <ul>${missing}</ul>
-    </div>`;
+    <div class="card" style="margin-top:14px"><h2>العملاء</h2><div class="clients">${clients}</div></div>
+    <div class="card missing" style="margin-top:14px"><h2>ناقص عندي</h2><ul>${missing}</ul></div>`;
+
+  document.querySelectorAll('.person').forEach(b => b.addEventListener('click', () => openPanel(b.dataset.id)));
+  if (location.hash) openPanel(location.hash.slice(1));
 }
+
+function openPanel(id){
+  const m = byId[id];
+  if (!m) return;
+  const del = (m.deliveries && m.deliveries.length)
+    ? `<ul>${m.deliveries.map(x => `<li>${esc(x.title)} <span class="m">${esc(x.meta||'')}</span></li>`).join('')}</ul>`
+    : `<div class="v" style="color:var(--muted)">مفيش مسجّل عندي</div>`;
+  document.getElementById('panel').innerHTML = `
+    <button class="close" id="closePanel" aria-label="إغلاق">✕</button>
+    <div class="who">
+      <span class="av">${esc((m.name||'—').trim().charAt(0))}<i class="${dotClass(m.status)}"></i></span>
+      <div>
+        <h2>${esc(m.name)}</h2>
+        <div class="sub">${esc(m.role||'')} · ${esc(m.dept||'')}</div>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="row"><div class="k">الحالة</div><div class="v"><span class="pill ${statusClass(m.status)}">${esc(m.status)}</span></div></div>
+      <div class="row"><div class="k">القسم</div><div class="v">${esc(m.dept||NA)}</div></div>
+      <div class="row"><div class="k">الدور</div><div class="v">${esc(m.role||NA)}</div></div>
+      <div class="row"><div class="k">شغله الحالي</div><div class="v">${esc(m.current||NA)}</div></div>
+      <div class="row"><div class="k">تارجته</div><div class="v">${esc(val(m.target))}</div></div>
+      <div class="row"><div class="k">آخر تسليماته</div>${del}</div>
+      <div class="row"><div class="k">آخر حركة</div><div class="v">${esc(val(m.last_active))}</div></div>
+      <div class="row"><div class="k">كود الوكيل</div><div class="v" style="font-family:monospace;direction:ltr;text-align:start">${esc(val(m.agent_code))}</div></div>
+    </div>
+    <div class="talk">
+      <div class="k">كلّمه</div>
+      <div class="fake">
+        <input type="text" placeholder="اكتب رسالة…" disabled>
+        <button type="button" disabled>ابعت</button>
+      </div>
+      <div class="hint">مكان محجوز — هيتوصّل في المرحلة التانية.</div>
+    </div>`;
+  const sheet = document.getElementById('sheet');
+  sheet.classList.add('open');
+  sheet.setAttribute('aria-hidden','false');
+  document.getElementById('closePanel').addEventListener('click', closePanel);
+  if (history.replaceState) history.replaceState(null,'','#' + id);
+}
+
+function closePanel(){
+  const sheet = document.getElementById('sheet');
+  sheet.classList.remove('open');
+  sheet.setAttribute('aria-hidden','true');
+  if (history.replaceState) history.replaceState(null,'',location.pathname + location.search);
+}
+document.getElementById('veil').addEventListener('click', closePanel);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
 </script>
 </body>
 </html>
