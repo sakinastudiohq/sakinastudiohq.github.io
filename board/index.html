@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>لوحة الشركة — سكينة ستوديو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1526; --card:#111f36; --card2:#0f1c31; --line:#1e3352;
+    --gold:#d8b45a; --gold-soft:#f0dba5; --text:#e8eef8; --muted:#8fa3c0;
+    --ok:#2fa36b; --warn:#c8862a; --stop:#a1442f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+  header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+  .brand{display:flex;align-items:center;gap:12px;margin-inline-start:auto}
+  .logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#f0dba5,#a8843f);color:#0b1526;display:grid;place-items:center;font-weight:800;font-size:20px}
+  .brand h1{margin:0;font-size:19px;line-height:1.2}
+  .brand span{color:var(--muted);font-size:13px}
+  .headline{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-inline-start:auto}
+  .headline .num{font-size:34px;font-weight:800;color:var(--gold);line-height:1}
+  .headline .lbl{font-size:13px;color:var(--muted)}
+  .headline .note{font-size:11px;color:var(--muted);opacity:.85}
+  .date{font-size:13px;color:var(--muted);text-align:center;min-width:96px}
+  .date b{display:block;color:var(--text);font-size:15px}
+
+  .main{display:grid;grid-template-columns:320px 1fr;gap:14px;margin-top:14px;align-items:start}
+  .depts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:900px){.main{grid-template-columns:1fr}.depts{grid-template-columns:1fr 1fr}}
+  @media (max-width:680px){.depts{grid-template-columns:1fr}}
+
+  .side{display:grid;gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .card h2{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
+  .card h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--gold)}
+  .side .card h2::before{background:var(--warn)}
+
+  .dept{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+  .dept .head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .dept h3{margin:0;font-size:16px}
+  .pill{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+  .pill.on{background:rgba(47,163,107,.14);color:#5fd39b;border-color:rgba(47,163,107,.4)}
+  .pill.off{background:rgba(161,68,47,.18);color:#e08a72;border-color:rgba(161,68,47,.45)}
+  .count{font-size:11px;color:var(--muted);margin-top:4px}
+  .people{margin-top:10px;display:grid;gap:8px}
+  .person{display:flex;align-items:center;gap:10px}
+  .av{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-soft);display:grid;place-items:center;font-weight:700;font-size:14px;flex:0 0 auto}
+  .person .n{font-size:13.5px}
+  .person .r{font-size:11.5px;color:var(--muted)}
+  .work{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+  .work li{font-size:12px;color:var(--muted);display:flex;gap:6px}
+  .work li::before{content:"•";color:var(--gold)}
+  .target{font-size:11.5px;color:var(--muted);margin-top:8px;border-top:1px dashed var(--line);padding-top:7px}
+
+  .item{padding:10px 0;border-bottom:1px dashed var(--line)}
+  .item:last-child{border-bottom:0;padding-bottom:0}
+  .item .t{font-size:13px;line-height:1.45}
+  .item .m{font-size:11.5px;color:var(--gold);margin-top:3px}
+  .item .x{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+  .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media (max-width:680px){.summary{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px}
+  .stat .v{font-size:22px;font-weight:800;color:var(--gold)}
+  .stat .l{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+  .clients{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+  @media (max-width:1000px){.clients{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.clients{grid-template-columns:1fr}}
+  .client{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:center}
+  .client .n{font-size:14px;font-weight:600}
+  .client .p{font-size:11.5px;color:var(--muted);margin:4px 0 8px}
+  .tag{display:inline-block;font-size:11px;padding:3px 10px;border-radius:999px;background:rgba(47,163,107,.14);color:#5fd39b;border:1px solid rgba(47,163,107,.4)}
+
+  .missing{margin-top:14px}
+  .missing ul{margin:6px 0 0;padding-inline-start:18px;display:grid;gap:6px}
+  .missing li{font-size:12.5px;color:var(--muted)}
+  footer{margin-top:18px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .loading{color:var(--muted);font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">س</div>
+      <div>
+        <h1>سكينة ستوديو</h1>
+        <span>لوحة الشركة</span>
+      </div>
+    </div>
+    <div class="headline">
+      <div class="num" id="paid">—</div>
+      <div>
+        <div class="lbl">عملاء دفعوا النهاردة</div>
+        <div class="note" id="paidNote"></div>
+      </div>
+    </div>
+    <div class="date"><b id="dateLabel">—</b><span id="genAt"></span></div>
+  </header>
+
+  <div id="app" class="loading">بيتحمّل…</div>
+
+  <footer>
+    <span>لوحة داخلية — مش للعامة · <span id="footGen"></span></span>
+    <span>«—» معناها الرقم مش معروف، مش صفر</span>
+  </footer>
+</div>
+
+<script>
+const NA = '—';
+function val(v){ return (v === null || v === undefined || v === '') ? NA : v; }
+function peopleLabel(n){ return n === 0 ? 'مفيش موظفين' : (n === 1 ? 'موظف واحد' : n + ' موظفين'); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+fetch('data.json?t=' + Date.now(), {cache:'no-store'})
+  .then(r => r.json())
+  .then(render)
+  .catch(e => { document.getElementById('app').innerHTML = '<div class="card">مش قادر أحمّل البيانات (data.json).</div>'; });
+
+function render(d){
+  document.getElementById('dateLabel').textContent = val(d.date_label);
+  document.getElementById('genAt').textContent = d.generated_at ? ('تحديث ' + d.generated_at) : '';
+  document.getElementById('footGen').textContent = d.generated_at ? ('آخر تحديث ' + d.generated_at) : '';
+  document.getElementById('paid').textContent = val(d.headline.value);
+  document.getElementById('paidNote').textContent = d.headline.note || '';
+
+  const side = `
+    <div class="side">
+      <div class="card">
+        <h2>مستني موافقة منك</h2>
+        ${(d.approvals||[]).map(a => `<div class="item"><div class="t">${esc(a.title)}</div><div class="m">${esc(a.meta||'')}</div>${a.note?`<div class="x">${esc(a.note)}</div>`:''}</div>`).join('') || '<div class="item"><div class="t">مفيش حاجة مستنية</div></div>'}
+      </div>
+      <div class="card">
+        <h2>آخر تسليمات</h2>
+        ${(d.deliveries||[]).map(a => `<div class="item"><div class="t">${esc(a.title)}</div><div class="x">${esc(a.meta||'')}</div></div>`).join('')}
+      </div>
+      <div class="card">
+        <h2>تنبيه</h2>
+        ${(d.alerts||[]).map(a => `<div class="item"><div class="t">${esc(a.title)}</div><div class="x">${esc(a.meta||'')}</div></div>`).join('')}
+      </div>
+    </div>`;
+
+  const depts = (d.departments||[]).map(x => `
+    <div class="dept">
+      <div class="head">
+        <h3>${esc(x.name)}</h3>
+        <span class="pill ${x.status === 'شغال' ? 'on' : 'off'}">${esc(x.status)}</span>
+      </div>
+      <div class="count">${peopleLabel(x.people ? x.people.length : 0)}</div>
+      <div class="people">
+        ${(x.people||[]).map(p => `<div class="person"><div class="av">${esc(p.letter||NA)}</div><div><div class="n">${esc(p.name)}</div><div class="r">${esc(p.role||'')}</div></div></div>`).join('')}
+      </div>
+      <ul class="work">${(x.work||[]).map(w => `<li>${esc(w)}</li>`).join('')}</ul>
+      <div class="target">التارجت: ${val(x.target)}</div>
+    </div>`).join('');
+
+  const stats = (d.summary||[]).map(s => `<div class="stat"><div class="v">${val(s.value)}</div><div class="l">${esc(s.label)}</div></div>`).join('');
+
+  const clients = (d.clients||[]).map(c => `
+    <div class="client">
+      <div class="n">${esc(c.name)}</div>
+      <div class="p">${esc(c.project)}</div>
+      <span class="tag">${esc(c.status)}</span>
+    </div>`).join('');
+
+  const missing = (d.missing||[]).map(m => `<li>${esc(m)}</li>`).join('');
+
+  document.getElementById('app').outerHTML = `
+    <div class="card" style="margin-top:14px"><h2>ملخص اليوم</h2><div class="summary">${stats}</div></div>
+    <div class="main">
+      ${side}
+      <div class="depts">${depts}</div>
+    </div>
+    <div class="card missing" style="margin-top:14px">
+      <h2>العملاء</h2>
+      <div class="clients" style="margin-top:4px">${clients}</div>
+    </div>
+    <div class="card missing">
+      <h2>ناقص عندي</h2>
+      <ul>${missing}</ul>
+    </div>`;
+}
+</script>
+</body>
+</html>
